@@ -439,6 +439,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 </style>
+<link rel="stylesheet" href="motion/gallery.css">
+<link rel="stylesheet" href="motion/installer.css">
+<link rel="stylesheet" href="motion/faq.css">
 </head>
 <body>
 <div class="fw" id="top">
@@ -532,204 +535,554 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   </div>
 </dialog>
 
-<!-- Editing styles — standalone Rail -->
+<!-- Editing styles | before and after -->
 <style>
-.fw-rail {
-  --lime:#c9ff60; --edge:clamp(16px,4vw,80px); --gap:16px; --tile:clamp(248px,17.2vw,368px);
-  position:relative;isolation:isolate;max-width:2160px;margin:auto;padding:32px 0 48px;
-  background:#000;color:#fafafa;font:400 16px/1.5 Inter,Arial,sans-serif;
+.fw-gallery {
+  --lime:#caff54;color:#fafafa;font:400 16px/1.4 Inter,Arial,sans-serif;
+  background:#000;
 }
-.fw-rail:before {content:"";position:absolute;inset:0;z-index:-1;opacity:.6;pointer-events:none;
-  background:radial-gradient(ellipse at 34% 50%,color-mix(in srgb,var(--hue) 16%,transparent),transparent 56%)}
-.fw-rail:after {content:"";position:absolute;inset:auto var(--edge) 0;border-bottom:1px solid #ffffff26}
-.fw-rail * {box-sizing:border-box}
-.fw-rail button {border:0;padding:0;color:inherit;font:inherit;cursor:pointer;background:none;text-align:left}
-.fw-rail button:focus-visible {outline:2px solid var(--lime);outline-offset:2px}
-.fw-rail svg {display:block;flex:none}
-.fw-rail h2 {font-size:24px;font-weight:625;letter-spacing:-.045em;line-height:32px;margin:0}
-.fw-rail .rail-bar,.fw-rail .rail-controls,.fw-rail .rail-name,.fw-rail .rail-copy {display:flex;align-items:center;gap:8px}
-.rail-bar {justify-content:space-between;margin:0 var(--edge) 16px}
-.rail-controls button,.fw-rail .rail-close {
-  width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff26;
-  background:#ffffff0a;box-shadow:inset 0 1px #ffffff0d;backdrop-filter:blur(16px);transition:background .18s,color .18s
+.fw-gallery {max-width:2304px;margin:auto;container-type:inline-size;position:relative;isolation:isolate;overflow:clip}
+.fw-gallery * {box-sizing:border-box}
+.fw-gallery :is(a,button) {
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  color:inherit;font:inherit;cursor:pointer;border:0;background:none;padding:0;text-decoration:none;
 }
-.rail-controls button:hover,.fw-rail .rail-close:hover {background:#fff;color:#090909}
-.rail-controls .rail-toggle {color:var(--lime)}
-.rail-controls .rail-toggle:hover {background:var(--lime);color:#080808}
-.rail-stage {
-  position:relative;touch-action:pan-y pinch-zoom;user-select:none;overflow:clip;
-  height:calc(var(--tile) / 2 + 40px);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)
+.fw-gallery :is(a,button):hover {color:var(--lime)}
+.fw-gallery :focus-visible {outline:2px solid var(--lime);outline-offset:4px}
+#gallery {--orb:7.75cqw;--pitch:12.65cqw;--edge:46cqw;position:relative;margin:1.73cqw auto 0;scroll-margin-top:24px}
+.orbit {position:relative;display:flex;justify-content:center;height:calc(var(--orb) + 2.25cqw + 1.2em);touch-action:pan-y;user-select:none}
+.fw-gallery .rail-card {
+  position:absolute;top:.58cqw;flex-direction:column;width:var(--pitch);gap:.55cqw;white-space:nowrap;
+  transform:translateX(var(--x));transition:transform .52s cubic-bezier(.21,.72,.23,1),opacity .22s;
+  font-size:max(11px,.64cqw);font-weight:500;letter-spacing:-.025em;
 }
-.fw-rail .rail-card {
-  position:absolute;top:0;left:var(--edge);width:var(--tile);touch-action:pan-y pinch-zoom;
-  transform:translate3d(calc(var(--slot) * (100% + var(--gap))),0,0);
+.fw-gallery .rail-card[aria-hidden=true] {opacity:0;visibility:hidden;pointer-events:none}
+.disc {
+  width:var(--orb);height:var(--orb);display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(125deg,#d9ff61 8%,#fffa9d 58%,#ff823e 91%);
+  box-shadow:0 0 .55cqw #cffa4342;padding:max(3px,.2cqw);transition:scale .25s;
 }
-.rail-card.moving {transition:transform .48s cubic-bezier(.2,.75,.24,1)}
-.fw-rail .rail-card:focus-visible {outline-offset:-2px;border-radius:16px}
-.rail-cover {display:block;position:relative;overflow:hidden;aspect-ratio:2;background:#080808}
-.rail-card .rail-cover {border-radius:16px}
-.rail-cover>* {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .45s cubic-bezier(.2,.75,.24,1)}
-.rail-cover>span {background:url("motion/style-covers.png") var(--px) var(--py)/200% 400% no-repeat;transform:scale(1.012)}
-.rail-cover:after {content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff18}
-.rail-card:hover .rail-cover>* {transform:scale(1.065)}
-.rail-name {justify-content:space-between;padding-top:16px;line-height:24px;letter-spacing:-.025em;font-weight:535}
-.rail-name svg {opacity:.58;width:16px}
-.rail-card:hover .rail-name {color:var(--lime)}
-.rail-card:hover svg {opacity:1}
-.fw-rail dialog {width:min(92vw,464px);color:#fff;font:inherit;background:#111;border:1px solid #ffffff26;border-radius:24px;padding:0}
-.fw-rail dialog::backdrop {background:#000c}
-.fw-rail .rail-close {position:absolute;top:16px;right:16px;z-index:1;font-size:24px;background:#000b}
-.rail-detail {padding:24px}
-.rail-detail small {font-size:12px;color:var(--lime)}
-.rail-detail p {margin:16px 0 24px;color:#ccc}
-.fw-rail .rail-copy {background:var(--lime);color:#090909;border-radius:24px;padding:12px 24px;font-weight:550}
-@media(max-width:1000px){.fw-rail{--edge:24px}}
-@media(max-width:760px){.fw-rail{--edge:16px;--gap:8px;--tile:min(72vw,328px);padding:24px 0 32px}.fw-rail .rail-controls{gap:4px}}
-@media(max-width:370px){.rail-controls button{width:32px}}
-@media(prefers-reduced-motion:reduce){.fw-rail *{transition:none!important}}
+.disc b {display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--disc);color:var(--text);font-size:calc(var(--orb) * .164);font-weight:820;letter-spacing:-.04em;border:max(2px,.15cqw) solid #fff9ec}
+.rail-card:hover .disc {scale:1.06}
+.rail-card[aria-pressed=true] .disc {scale:1;background:conic-gradient(#ffdf93,#74fff5,#ff8b4e,#fea0d3,#7eb9ff,#baff76,#ffec94,#81ffae,#ffdf93);box-shadow:0 0 .4cqw #fff8,0 0 1.2cqw #fff5}
+.rail-card[aria-pressed=true]:after {content:"Selected";position:absolute;top:-.99em;padding:.25em .77em;background:#e2ff87;color:#111;font-size:max(10px,.53cqw);font-weight:600;border-radius:99px;line-height:1.3}
+.rail-card[aria-pressed=true] .rail-name {text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#cfff87}
+.fw-gallery .orbit-arrow {position:absolute;left:calc(50% + var(--side) * var(--edge));top:calc(.58cqw + var(--orb) / 2);transform:translate(-50%,-50%);width:clamp(36px,2.7cqw,50px);aspect-ratio:1;border-radius:50%;border:1px solid #454545;background:#080808b8;z-index:2}
+.orbit-arrow svg {width:44%;transform:scaleX(var(--side))}
+.fw-gallery .orbit-arrow:hover {border-color:var(--lime)}
+@media(max-width:1280px) {
+ #gallery {--orb:8.7cqw;margin-top:32px}
+}
+@media(max-width:1000px) {
+ #gallery {--pitch:12.15cqw;--orb:9.35cqw;--edge:45.5cqw}
+ .fw-gallery .rail-card {gap:1cqw}
+}
+@media(max-width:760px) {
+ #gallery {--pitch:16.6cqw;--orb:13.4cqw;--edge:45cqw;margin-top:32px}
+ .fw-gallery .orbit-arrow {width:36px}
+ .fw-gallery .rail-card {gap:7px}
+ .disc {padding:2px}
+ .disc b {border-width:1.5px}
+}
+@media(max-width:540px) {
+ #gallery {--pitch:26cqw;--orb:20.2cqw;--edge:43.75cqw}
+ .fw-gallery .orbit-arrow {width:clamp(32px,9.4cqw,38px)}
+ .orbit {height:calc(var(--orb) + 33px)}
+}
+@media(prefers-reduced-motion:reduce) {.fw-gallery * {transition:none!important}}
+
+
+/* Claude skill preview */
+.fw-gallery .rail-card {font-size:clamp(12px,.83cqw,17px)}
+.disc b {font-size:calc(var(--orb) * .26);letter-spacing:-.08em}
+.rail-card:nth-of-type(2) b {font-family:Georgia,serif;font-weight:500;letter-spacing:-.09em}
+.rail-card:nth-of-type(3) b {text-shadow:0 0 .45em #47ff81;font-style:italic}
+.rail-card:nth-of-type(4) b {font-weight:440}
+.rail-card:nth-of-type(6) b {font-weight:340}
+.rail-card:nth-of-type(7) b,.rail-card:nth-of-type(9) b {font-style:italic}
+.shelf {width:min(78cqw,1280px);margin:0 auto;padding:.32cqw 0 clamp(34px,4cqw,84px);position:relative;border-bottom:1px solid #282828;}
+#compare-title {text-align:center;font-size:clamp(29px,2.92cqw,58px);font-weight:690;line-height:.99;letter-spacing:-.061em;margin:.92em 0 0}
+#compare-title span {color:var(--lime)}
+.seek {flex:1;min-width:0;cursor:pointer;appearance:none;height:25px;background:none;accent-color:var(--lime);margin:0}
+.seek::-webkit-slider-runnable-track {background:linear-gradient(to right,var(--lime) var(--played,0%),#fff5 var(--played,0%));border-radius:10px;height:4px}
+.seek::-webkit-slider-thumb {appearance:none;background:white;border-radius:50%;width:13px;height:13px;margin-top:-4.5px;box-shadow:0 0 9px #000a}
+.seek::-moz-range-track {height:4px;background:#fff5}
+.seek::-moz-range-progress {background:var(--lime)}
+#peek {width:min(92%,500px);background:#141414;border:1px solid #555;border-radius:22px;color:#fff;padding:27px;font:400 16px/1.55 Inter,Arial,sans-serif}
+#peek::backdrop {backdrop-filter:blur(10px);background:#000b}
+#peek form {float:right}
+#peek button {background:none;color:white;border:none;font:inherit;cursor:pointer}
+#peek form button {font-size:24px;line-height:1}
+#peek small {color:#c9ff60;font-size:13px}
+#peek h2 {letter-spacing:-.04em;margin:10px 0}
+.excerpt {color:#ccc}
+#peek .excerpt button {display:block;width:100%;padding:14px 0;border-top:1px solid #404040;text-align:left}
+#peek button:hover {color:#caff54}
+.shelf {container-type:inline-size;overflow-anchor:none;padding-top:1.2cqw}
+.workflow {--angle:0deg;--depth:1600px;--scale:1;--offset:0px;--played:0%;display:grid;grid-template-columns:30% 30.6% 30%;justify-content:space-between;position:relative;isolation:isolate;font-size:1.19cqw;line-height:1.32;color:#f9f9f8}
+.workflow:before {content:"";position:absolute;inset:-12% -9%;background:radial-gradient(ellipse at 25% 40%,#bcff3225,transparent 40%),radial-gradient(ellipse at 68% 53%,#ff6a1830,transparent 32%),radial-gradient(ellipse at 82% 56%,#98ff5920,transparent 35%);mask-image:linear-gradient(90deg,transparent,black 14%,black 86%,transparent);z-index:-2;pointer-events:none}
+.stage {min-width:0;position:relative}
+.stage:nth-child(2) {z-index:1}
+.panel {background:linear-gradient(128deg,#1a1d12ed,#111113fa 47%,#0b0b0cef) padding-box,linear-gradient(120deg,#d9e2cd,#50514d 29%,#28282b 74%,#686a59) border-box;border:1px solid transparent;box-shadow:inset 0 1px 1px #ffffff1a,0 1em 2em #0006;border-radius:1.05em;padding:0 .82em .96em;position:relative}
+.panel.source,.panel.result {margin-top:1.26em}
+.panel.result {background:linear-gradient(140deg,#101013,#131716 70%,#0e0e0e) padding-box,linear-gradient(128deg,#b1b3b1,#575657 35%,#444,#757773) border-box}
+.panel.agent {padding:0 1em 1em;background:radial-gradient(ellipse at 40% -30%,#d3f93f20,transparent 49%) padding-box,linear-gradient(118deg,#22271e,#101110 48%,#271814) padding-box,linear-gradient(118deg,#e6edff,#aab48d 22%,#6b6f62 50%,#ffc8b2) border-box;box-shadow:inset 0 0 1.2em #ffffff14,0 0 .75em #ebffd424,0 .8em 2.9em #0009}
+.agent:before,.agent:after {content:"";position:absolute;left:5%;right:4%;height:2px;background:linear-gradient(90deg,transparent,#deff70 33%,#ffe08b,#ff7836 73%,transparent);box-shadow:0 0 .65em #ffbe3b87;filter:drop-shadow(0 0 .35em #f99523);top:-1px}
+.agent:after {top:auto;bottom:-1px;opacity:.82}
+.stage:not(:first-child):before,.stage:not(:first-child):after {content:"";position:absolute;top:45%;pointer-events:none}
+.stage:not(:first-child):before {width:16%;right:100%;height:2px;background:linear-gradient(90deg,#fff7,#efffa0);box-shadow:0 0 .65em #cfff65}
+.stage:nth-child(2):after {right:calc(100% + .17em);margin-top:-.28em;width:.65em;aspect-ratio:1;border-radius:50%;background:#e7ff86;box-shadow:0 0 0 .3em #eaff5630,0 0 1em .25em #d9ff4a}
+.stage:last-child:before {background:linear-gradient(90deg,#ff6e28,#ffeca0);box-shadow:0 0 .65em #ff7837}
+.stage:last-child:after {right:calc(100% + .48em);margin-top:-.28em;width:.65em;height:.65em;transform:rotate(45deg);border:solid #ffefae;border-width:2px 2px 0 0;filter:drop-shadow(0 0 .4em #ff8e34)}
+.panel header {display:flex;align-items:center;gap:.86em;margin:0 -.82em .8em;padding:0 1em;height:3.45em;border-bottom:1px solid #ffffff21}
+.panel header>span {font-weight:530;color:var(--lime)}
+.panel h3,.tools-label {margin:0;font-size:.85em;letter-spacing:.09em;text-transform:uppercase;font-weight:540}
+.panel header small,.tools>span,.panel .attributes span {border:1px solid #ffffff28;border-radius:.75em;padding:.34em .78em;background:#ffffff03}
+.panel header small {font-size:.8em;margin-left:auto;display:flex;gap:.55em;align-items:center;color:var(--lime)}
+.panel header small:before {content:"";display:inline-block;width:.55em;height:.55em;background:currentColor;border-radius:50%;box-shadow:0 0 .7em currentColor}
+.panel header .source-kind {color:#eee}
+.panel header .source-kind:before {color:#939883;box-shadow:none}
+.agent header {margin-inline:-1em;height:4.1em}
+.agent header>span {color:#ff8633}
+.spark,.prompt-line svg {width:2.35em;height:2.35em;fill:var(--lime);border-radius:.63em;border:1px solid #ffffff38;background:#ffffff0c;padding:.36em;box-shadow:inset 0 0 .6em #dbff621c}
+.workflow .footage {position:relative;display:block;width:100%;overflow:hidden;border-radius:.68em;background:#080808;aspect-ratio:1.6;color:white}
+.footage video {display:block;width:100%;height:100%;object-fit:cover}
+.footage:after {content:"";position:absolute;inset:62% 0 0;background:linear-gradient(transparent,#0008)}
+.film-label {position:absolute;inset:auto .62em .55em;display:flex;gap:.8em;align-items:center;justify-content:space-between;z-index:1;font-variant-numeric:tabular-nums}
+.film-label span:not(.edit-meter){background:#080808b8;padding:.29em .6em;border-radius:.55em;font-size:.76em}
+.play-icon {height:2.1em;width:2.1em;border-radius:50%;display:grid;place-items:center;background:#12121270;border:1px solid #fff9}
+.play-icon:before {content:"";border:solid transparent;border-width:.46em 0 .46em .7em;border-left-color:currentColor;margin-left:.16em}
+.footage .play-icon {position:absolute;inset:0;margin:auto;transition:opacity .2s}
+.workflow.playing .play-icon:before {border:solid currentColor;border-width:0 .23em;width:.25em;height:.83em;margin:0;box-sizing:content-box}
+.workflow.playing .footage:not(:hover,:focus-visible) .play-icon {opacity:0}
+.workflow .seek {display:block;width:100%;height:2em;font:inherit;margin:.22em 0 -.4em}
+.workflow .seek::-webkit-slider-runnable-track {background:linear-gradient(to right,#fa812e,#fff var(--played),#ffffff38 var(--played));height:3px}
+.timecode,.specs,.format,.tools-label {font-size:.82em;color:#b6b7b3}
+.timecode,.specs,.tools,.workflow .grade,.workflow .compare-run {display:flex;align-items:center;justify-content:space-between;width:100%}
+.timecode {font-size:.72em;font-variant-numeric:tabular-nums;color:#9c9c9c}
+.specs {margin:1em 0;border-top:1px solid #ffffff18;padding-top:.9em}
+.attributes {display:flex;gap:.4em;flex-wrap:wrap}
+.panel .attributes span {font-size:.78em;padding:.42em .7em;border-radius:.6em}
+.workflow .prompt-line {display:flex;margin:0 0 .95em auto;padding:.36em .45em .36em .95em;border-radius:1.2em;background:linear-gradient(114deg,#525448,#36332f);border:1px solid #ffffff24;font-size:.93em;gap:1em}
+.prompt-line svg {border-radius:50%;border-color:#d2ff5b63;padding:.29em}
+.workflow .asset,.workflow .compare-run {display:flex;width:100%;border:1px solid #ffffff38;border-radius:.78em;background:#ffffff03;min-height:4.1em;margin-top:.48em;justify-content:start;gap:.88em;padding:.56em .82em;text-align:left}
+.workflow .asset:hover,.workflow .compare-run:hover {border-color:#d4fa8288;background:#caff5409}
+.asset svg,.thumbnail {display:block;width:2.15em;height:2.35em;object-fit:cover}
+.thumbnail {border:1px solid #fff8;border-radius:.34em}
+.asset strong {font-weight:470;font-size:.94em}
+.asset small {display:block;color:#babbb6;font-size:.8em;margin-top:.22em}
+.asset:after {content:"";width:.44em;height:.44em;transform:rotate(45deg);border:solid #aaa;border-width:1px 1px 0 0;margin-left:auto}
+.edit-meter {display:block;height:.18em;border-radius:1em;background:#ffffff29;flex:1}
+.edit-meter:before {content:"";display:block;width:var(--played);background:var(--lime);height:100%;box-shadow:0 0 .66em #caff5499;border-radius:inherit}
+.agent .edit-meter {margin:1.02em .22em .88em;height:1px}
+.agent .edit-meter:before {background:white;box-shadow:0 0 .45em #fffa}
+.tools-label {font-size:.72em;font-weight:430}
+.tools {gap:.52em;margin:.75em 0 1.4em;border-bottom:1px solid #ffffff19;padding-bottom:1.4em}
+.tools>span {display:flex;align-items:center;justify-content:center;font-size:.91em;gap:.43em;padding:.56em .5em;flex:1}
+.tools img {width:1.4em;height:1.4em;object-fit:contain}
+.workflow .compare-run {justify-content:space-between;min-height:3em;padding:.4em .42em .4em .85em;color:#e6e6e3}
+.compare-run .play-icon {color:#131509;background:var(--lime);border:none}
+.workflow .grade {justify-content:start;margin:.85em 0 .42em;font-size:.88em}
+.grade span {color:#aaa;font-size:.92em}
+.grade:after {content:"";margin-left:auto;width:2.45em;height:1.35em;border-radius:1em;background:radial-gradient(circle at 28% 50%,white .49em,transparent .55em),#50534b}
+.grade[aria-checked=true]:after {background:radial-gradient(circle at 72% 50%,white .49em,transparent .55em),#aed947}
+.result .attributes {justify-content:space-evenly;border:1px solid #ffffff1a;padding:.72em 0;margin:.66em 0 .75em;border-radius:.54em;background:#0003}
+.result .attributes span {flex:1;text-align:center;border:0;background:none;border-radius:0;padding:.15em;color:#eee;font-size:.82em}
+.result .attributes span+span {border-left:1px solid #ffffff24}
+.workflow .open-post {background:linear-gradient(110deg,#b4dc3e,#d3ff62);width:100%;height:2.68em;color:#101309;border-radius:.5em;font-size:.93em;font-weight:560}
+.workflow .open-post:hover {color:black;filter:brightness(1.1)}
+.open-post svg {fill:currentColor;width:1.22em;height:1.22em}
+#peek.post {width:min(94%,880px);padding:1.1em}
+#peek video {display:block;width:100%;max-height:70dvh;border-radius:.62em;background:#000}
+@media(max-width:1200px){.shelf {width:89cqw}}
+@media(min-width:761px){
+ .agent header {height:4.3em;margin-bottom:1.12em}
+ .agent .asset {min-height:4.4em}
+ .agent .edit-meter {margin-block:1.3em}
+ .agent .compare-run {min-height:3.35em}
+ .workflow {transform-origin:center top;transform:perspective(var(--depth)) scale(var(--scale)) rotateX(var(--angle));margin-bottom:var(--offset)}
+}
+@media(max-width:940px) and (min-width:761px){
+ .shelf {width:92cqw}
+ .workflow {font-size:1.31cqw;grid-template-columns:31% 32% 31%}
+ .panel .attributes span {padding-inline:.43em}
+ .tools>span {padding-inline:.24em}
+}
+@media(max-width:760px){
+ .shelf {padding-top:18px;width:91cqw;max-width:420px}
+ #compare-title {font-size:clamp(24px,7cqw,34px)}
+ .fw-gallery .rail-card {font-size:11px}
+ .workflow {grid-template-columns:1fr;row-gap:34px;font-size:3.94cqw}
+ .stage {transform-origin:center top;transform:perspective(var(--depth)) scale(var(--scale)) rotateX(var(--angle));margin-bottom:var(--offset)}
+ .panel.source,.panel.result {margin:0}
+ .stage:not(:first-child):before {width:2px;height:34px;top:-34px;right:50%}
+ .stage:nth-child(2):after {top:-8px;right:calc(50% - .25em)}
+ .stage:last-child:after {top:-10px;right:calc(50% - .33em);transform:rotate(135deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .workflow,.stage {transform:none!important;margin-bottom:0!important}
+}
+
 </style>
-<section class="fw-rail" id="gallery" aria-label="Editing styles" aria-roledescription="carousel">
-  <div class="rail-bar">
-    <h2>Editing styles</h2>
-    <div class="rail-controls">
-      <button type="button" aria-label="Previous style" data-step="-1"></button>
-      <button type="button" class="rail-toggle" aria-label="Pause auto-scroll"></button>
-      <button type="button" aria-label="Next style" data-step="1"></button>
+<div class="fw-gallery">
+  <section id="gallery" aria-label="Editing styles">
+    <div class="orbit" role="group" aria-label="Choose an editing style">
+      <button type="button" class="orbit-arrow" style="--side:-1" data-step="-1" aria-label="Previous style"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 3 6 6-6 6"/></svg></button>
+      <button type="button" class="orbit-arrow" style="--side:1" data-step="1" aria-label="Next style"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 3 6 6-6 6"/></svg></button>
     </div>
-  </div>
-  <div class="rail-stage"></div>
-  <dialog aria-labelledby="rail-title">
-    <form method="dialog"><button class="rail-close" aria-label="Close">×</button></form>
-    <div class="rail-art"></div>
-    <div class="rail-detail"><small></small><h2 id="rail-title"></h2><p></p>
-      <button type="button" class="rail-copy">Copy prompt</button>
+    <div class="shelf">
+      <div class="workflow" id="style-cuts" role="group" aria-labelledby="compare-title">
+        <div class="stage">
+          <section class="panel source" aria-labelledby="source-heading">
+            <header><span>01</span><h3 id="source-heading">Raw clip</h3><small class="source-kind"></small></header>
+            <button class="footage" type="button" aria-label="Play comparison">
+              <video muted playsinline preload="metadata" class="raw"></video>
+              <span class="film-label"><span class="duration"></span><span class="filename"></span></span>
+              <span class="play-icon"></span>
+            </button>
+            <input type="range" min="0" max="6" step=".01" value="0" class="seek" aria-label="Comparison position">
+            <div class="timecode"><span>00:00</span><span>00:06</span></div>
+            <div class="specs">768 × 480 &nbsp;·&nbsp; 24 fps <span>Before</span></div>
+            <div class="attributes"><span>Flat color</span><span>Single take</span><span>No titles</span></div>
+          </section>
+        </div>
+        <div class="stage">
+          <section class="panel agent" aria-labelledby="agent-heading">
+            <header>
+              <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4Q11 13 19 14Q11 15 10 23Q9 15 1 14Q9 13 10 4M19 1Q19 6 24 6Q19 7 19 12Q18 7 14 6Q18 6 19 1"/></svg>
+              <span>02</span><h3 id="agent-heading">Agent edit</h3><small class="edit-status">Demo</small>
+            </header>
+            <button class="prompt-line" data-file="1" aria-haspopup="dialog">Edit my clip with this skill <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 4 18 8-18 8 3-7 10-1-10-1Z"/></svg></button>
+            <button class="asset" data-file="0" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 28" aria-hidden="true"><path fill="#fa7534" d="M2 1h13l7 7v19H2z"/><path fill="#ffb892" d="M15 1v7h7z"/><path stroke="white" d="M6 12h12M6 16h12M6 20h7"/></svg>
+              <span><strong id="pack-name" aria-live="polite"></strong><small>Skill file · Editing rules</small></span>
+            </button>
+            <button class="asset" data-file="2" aria-haspopup="dialog">
+              <img class="thumbnail" alt=""><span><strong class="file-name"></strong><small>Reference · 3 edit points</small></span>
+            </button>
+            <div class="edit-meter"></div>
+            <div class="tools-label">Made for</div>
+            <div class="tools"><span><img src="skill-cards/claude.svg" alt="">Claude</span><span><img src="skill-cards/cursor.svg" alt="">Cursor</span><span><img src="skill-cards/codex.svg" alt="">Codex</span></div>
+            <button class="compare-run"><span>Play before &amp; after</span><span class="play-icon"></span></button>
+          </section>
+        </div>
+        <div class="stage">
+          <section class="panel result" aria-labelledby="posted-heading">
+            <header><span>03</span><h3 id="posted-heading">Posted</h3><small>Preview</small></header>
+            <button class="footage" type="button" aria-label="Play comparison">
+              <video muted playsinline preload="metadata" class="scene"></video>
+              <span class="film-label"><span class="edit-meter"></span><span>00:06</span></span>
+              <span class="play-icon"></span>
+            </button>
+            <button class="grade" role="switch" aria-checked="true">Loop preview <span>On</span></button>
+            <div class="format">Final cut &nbsp;·&nbsp; 960 × 600 &nbsp;·&nbsp; MP4</div>
+            <div class="attributes"></div>
+            <button class="open-post" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2c.4 3.3 2.7 5.4 6 5.7v4a11 11 0 0 1-6-2V16a6.6 6.6 0 1 1-6.7-6.6l1.2.1v4.2a2.6 2.6 0 1 0 1.5 2.4V2Z"/></svg>
+              Preview post
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </button>
+          </section>
+        </div>
+      </div>
+      <h2 id="compare-title">Pick a style you love,<br><span>get the skill</span></h2>
     </div>
-  </dialog>
-</section>
+  </section>
+</div>
+<dialog id="peek" aria-labelledby="peek-name">
+  <form method="dialog"><button aria-label="Close preview">×</button></form>
+  <small></small><h2 id="peek-name"></h2><div class="excerpt"></div>
+</dialog>
 <script>
 (() => {
-  // Optional custom 2:1 images in style order. Empty entries use motion/style-covers.png.
-  const styleImages = ['', '', '', '', '', '', '', ''];
+  // Only short examples are public. Full skill packages stay outside the page.
   const styles = [
-    ['Hormozi', 'Bold captions', 'Use bold captions with one highlighted keyword. Punch in on important phrases and add short pops to the strongest beats.', '#fa311b'],
-    ['MrBeast', 'Fast cuts', 'Lead with a glimpse of the payoff. Cut between wide shots and tight reactions, punctuating the edit with big type and sound cues.', '#ffba14'],
-    ['Devin Jatho', 'Kinetic type', 'Time the typography to each spoken phrase. Pair key ideas with brief illustrative cutaways, returning to the speaker on the beat.', '#658dff'],
-    ['Apple', 'Minimal motion', 'Give the product generous breathing room. Pair slow camera moves with precise typography and quiet transitions.', '#efd2ba'],
-    ['Nike', 'Action cuts', 'Cut on impact. Alternate tight details with explosive wide shots, speed ramps and bold condensed titles.', '#ff7834'],
-    ['Netflix', 'Cinematic titles', 'Build tension with a low rumble and a gradual push in. Let the highlights cut through deep shadow and land the title on a bass hit.', '#ed3928'],
-    ['Spotify', 'Rhythm', 'Sync animated type to the kick. Use two-tone portraits, sharp changes of scale and colour shifts on the downbeat.', '#cdff3a'],
-    ['Google', 'Playful shapes', 'Connect the shots with rounded shapes and clean, colourful wipes. Use short easing curves and simple type to keep the pacing friendly.', '#bb8dfd']
+    {
+      name:'Editorial', mark:'Aa', colors:['#fce8d0','#401819'], clip:1, title:'New drop', beat:'Foil',
+      tags:['Fashion','Type','Grain','Cut'],
+      rule:'Start on the strongest portrait. Set the campaign title beside the face and leave the eyes clear. Let a glint cross the frame, cut to one bold word, then match the opening crop for a clean loop.',
+      prompt:'Turn [campaign footage] into a six-second fashion teaser. Give me a timecoded cut list with one portrait, a moving foil highlight and a one-word title card. Specify the crop and hold time for each shot.'
+    },
+    {
+      name:'Neon', mark:'N', colors:['#101d17','#5fff9e'], clip:18, title:'Waveform', beat:'Beat',
+      tags:['Pulse','Dark','Glow','Beat'],
+      rule:'Match the first pulse to a downbeat. Keep the track name steady while the waveform moves. Use a solid color frame on the strongest hit, then return to the opening motion on beat.',
+      prompt:'Plan a six-second music visualizer for [track]. Use the supplied tempo to mark each cut. Specify the waveform movement, mint glow and text timing for the title hit.'
+    },
+    {
+      name:'Glass', mark:'G', colors:['linear-gradient(145deg,#98eafa,#af8bfe 55%,#ffc79e)','#242038'], clip:3, title:'Bold static', beat:'Chrome',
+      tags:['Foil','Light','Drift','Soft'],
+      rule:'Use a reflective detail as the moving background. Keep the lettering fixed while a narrow highlight moves across it. Cut to the title at peak brightness, then ease back to the opening composition.',
+      prompt:'Edit [product close-ups] into a six-second reveal. Suggest one slow push, a light sweep and a title cut. Give frame numbers at 24 fps and protect the product silhouette.'
+    },
+    {
+      name:'Cinematic', mark:'C', colors:['#f6f7fb','#14151b'], clip:9, title:'Eclipse', beat:'Silence',
+      tags:['Film','Grade','Push','Loop'],
+      rule:'Open on a wide silhouette and save the brightest part of the frame for the reveal. Use a slow push toward the subject, cut to a tighter title shot, then return to the original framing. Keep detail in the shadows.',
+      prompt:'Build a six-second cinematic teaser from [footage]. Give me a shot list at 24 fps with a slow push-in, a high-contrast title beat and a seamless return. Include the grade, type placement and exact cut frames.'
+    },
+    {
+      name:'Minimal', mark:'M', colors:['#e1dbc9','#262627'], clip:7, title:'Infinite', beat:'Light',
+      tags:['Clean','Slow','Light','Hold'],
+      rule:'Let one hero object fill the frame. Follow its contour with a gentle crop, hold a short word over the detail and end on the same wide shot. Use negative space for the title.',
+      prompt:'Make a restrained product edit from [clips]. Map a six-second loop with one smooth camera move and a single title. Specify when the title enters, how long it holds and where to cut back.'
+    },
+    {
+      name:'Impact', mark:'I!', colors:['#ff572b','#100e09'], clip:8, title:'Rush', beat:'Rush',
+      tags:['Sport','Speed','Cut','Hit'],
+      rule:'Alternate the full action with a tight detail. Cut on movement and land the strongest punch-in on the verb. Use one saturated accent and finish on a frame that connects to the opening.',
+      prompt:'Cut [sports footage] into a punchy six-second ad. Mark the speed changes, impact frames and one-word title. Keep the direction of movement consistent between close-ups and wide shots.'
+    },
+    {
+      name:'Playful', mark:'Pop', colors:['#ffcefc','#6737e1'], clip:11, title:'Play', beat:'Pop',
+      tags:['Fun','Pop','Color','Wipe'],
+      rule:'Match cuts by shape or color. Give the featured object a small bounce, then hold it still long enough to read the title. Use a circular wipe to bring the opening shot back.',
+      prompt:'Create an edit plan for a colorful six-second promo using [footage]. Identify two shape matches, a bounce cue and a short title. List the timing and easing for the final wipe.'
+    },
+    {
+      name:'Kinetic', mark:'K', colors:['#2735ff','#fafafa'], clip:12, title:'Make it count', beat:'Focus',
+      tags:['Type','Punch','Beat','Loop'],
+      rule:'Split the line into short spoken beats. Put the key word on its own frame, time a punch-in to that syllable and return to the first shot without a visible jump.',
+      prompt:'Turn [transcript] into a six-second kinetic type sequence. Map each phrase to a timestamp, scale change and crop. Give the strongest word a full-screen hold before returning to the opener.'
+    }
   ];
-  
-  const paths = {
-    back:'M15 5l-7 7 7 7', next:'M9 5l7 7-7 7', pause:'M9 6v12M15 6v12',
-    play:'M7 5l11 7-11 7z', go:'M5 19 19 5M6 5h13v13', copy:'M9 9h11v12H9zM4 15H3V3h12v1'
-  };
-  const icon = key => '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+(key==='pause'?3:1.7)+'" fill="'+(key==='play'?'currentColor':'none')+'"><path d="'+paths[key]+'"/></svg>';
-  const rail = document.querySelector('.fw-rail');
-  const stage = rail.querySelector('.rail-stage');
-  const toggle = rail.querySelector('.rail-toggle');
-  const dialog = rail.querySelector('dialog');
-  const copy = dialog.querySelector('.rail-copy');
-  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  let first = 0, running = !reduced.matches, visible = false, hovered = false;
-  let timer, start, swiped = false;
-  const wrap = n => (n + styles.length) % styles.length;
-  const cards = styles.map(([name], i) => {
-    const card = document.createElement('button');
-    card.className = 'rail-card';
-    card.type = 'button';
-    card.innerHTML = '<span class="rail-cover"></span><span class="rail-name">'+name+' style '+icon('go')+'</span>';
-    const art = document.createElement(styleImages[i] ? 'img' : 'span');
-    if (styleImages[i]) {art.alt = ''; art.src = styleImages[i]}
-    else {
-      art.style.setProperty('--px', i%2*100+'%');
-      art.style.setProperty('--py', Math.floor(i/2)*100/3+'%');
-    }
-    card.firstElementChild.append(art);
-    card.onclick = () => {
-      if (swiped) {swiped=false; return}
-      dialog.querySelector('.rail-art').replaceChildren(card.firstElementChild.cloneNode(true));
-      dialog.querySelector('small').textContent=styles[i][1];
-      dialog.querySelector('h2').textContent=name+' style';
-      dialog.querySelector('p').textContent=styles[i][2];
-      copy.innerHTML=icon('copy')+' Copy prompt';
-      dialog.showModal();
-      schedule();
-    };
-    stage.append(card);
-    return card;
+  const media = (clip,ext) => 'motion/cuts/'+clip+'.'+ext;
+  const region = document.querySelector('#gallery');
+  const orbit = region.querySelector('.orbit');
+  const shelf = region.querySelector('.shelf');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 760px)');
+  const small = matchMedia('(max-width: 540px)');
+  const wrap = (i,size) => (i%size+size)%size;
+  let active = styles.findIndex(style=>style.name==="Kinetic"), scheduled = false;
+  const buttons = styles.map(({name,colors,tags,mark},i)=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rail-card';
+    button.dataset.note = tags+' Claude skill';
+    button.setAttribute('aria-controls','style-cuts');
+    button.setAttribute('aria-label',name+' style');
+    button.style.setProperty('--disc',colors[0]);
+    button.style.setProperty('--text',colors[1]);
+    button.innerHTML = '<span class="disc" aria-hidden="true"><b>'+mark+'</b></span><span class="rail-name">'+name+'</span>';
+    button.onclick = ()=>select(i);
+    orbit.insertBefore(button,orbit.lastElementChild);
+    return button;
   });
-  function schedule(){
-    clearTimeout(timer);
-    if(running && visible && !document.hidden && !hovered && !start && !dialog.open && !stage.querySelector(':focus-visible')){
-      timer=setTimeout(()=>move(1),2600);
-    }
-  }
-  function move(step){
-    first=wrap(first+step);
-    rail.style.setProperty('--hue',styles[first][3]);
-    cards.forEach((card,i)=>{
-      // Recycle only the card beyond the clipped edge.
-      const slot=wrap(i-first+1)-1;
-      const previous=Number(card.style.getPropertyValue('--slot'));
-      card.classList.toggle('moving',!!step && Math.abs(slot-previous)===1);
-      card.style.setProperty('--slot',slot);
-      card.tabIndex=i===first?0:-1;
+  function position(){
+    const limit = small.matches ? 1 : mobile.matches ? 2 : 3;
+    buttons.forEach((button,i)=>{
+      const offset = wrap(i-active+4,8)-4;
+      const visible = Math.abs(offset)<=limit;
+      button.style.setProperty('--x',offset*100+'%');
+      button.setAttribute('aria-hidden',String(!visible));
+      button.setAttribute('aria-pressed',String(i===active));
+      button.tabIndex = i===active ? 0 : -1;
     });
-    schedule();
   }
-  function playback(on){
-    running=on;
-    toggle.setAttribute('aria-label',on?'Pause auto-scroll':'Start auto-scroll');
-    toggle.innerHTML=icon(on?'pause':'play');
-    schedule();
-  }
-  rail.querySelectorAll('[data-step]').forEach(b=>{
-    const step=Number(b.dataset.step);
-    b.innerHTML=icon(step===1?'next':'back');
-    b.onclick=()=>move(step);
-  });
-  toggle.onclick=()=>playback(!running);
-  stage.onkeydown=e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-      e.preventDefault();
-      move(e.key==='ArrowRight'?1:-1);
-      cards[first].focus({preventScroll:true});
-    }
+  orbit.querySelectorAll('button[data-step]').forEach(b=>b.onclick=()=>select(active+Number(b.dataset.step)));
+  orbit.onkeydown=e=>{
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    e.preventDefault();
+    select(active+(e.key==='ArrowRight'?1:-1));
+    buttons[active].focus({preventScroll:true});
   };
-  stage.onpointerenter=e=>{hovered=e.pointerType==='mouse';schedule()};
-  stage.onpointerleave=()=>{hovered=false;schedule()};
-  stage.onpointerdown=e=>{start=[e.clientX,e.clientY];swiped=false;schedule()};
-  window.addEventListener('pointerup',e=>{
+  let start;
+  orbit.addEventListener('touchstart',e=>{start=e.touches[0]}, {passive:true});
+  orbit.addEventListener('touchend',e=>{
     if(!start)return;
-    const dx=e.clientX-start[0],dy=e.clientY-start[1];
-    start=null;
-    swiped=Math.abs(dx)>32 && Math.abs(dx)>Math.abs(dy);
-    if(swiped)move(dx<0?1:-1);
-    else schedule();
-  });
-  window.addEventListener('pointercancel',()=>{start=null;schedule()});
-  stage.onfocusin=schedule;
-  stage.onfocusout=()=>requestAnimationFrame(schedule);
-  dialog.onclose=schedule;
-  copy.onclick=async()=>{
-    const text=dialog.querySelector('p');
-    try {await navigator.clipboard.writeText(text.textContent); copy.textContent='Copied ✓'}
-    catch {
-      const range=document.createRange();range.selectNodeContents(text);
-      const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
-      copy.textContent=document.execCommand('copy')?'Copied ✓':'Select text to copy';
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){
+      if(e.cancelable)e.preventDefault();
+      select(active+(dx<0?1:-1));
     }
+    start=null;
+  }, {passive:false});
+  const get = selector=>shelf.querySelector(selector);
+  const result=get('.result'), scene=get('.scene'), raw=get('.raw');
+  const slider=get('.seek'), run=get('.compare-run'), duration=get('.duration');
+  const videos=[raw,scene];
+  const toggles=[...shelf.querySelectorAll('.footage'),run];
+  const modal=document.querySelector('#peek');
+  const chapters=['Opening','Title hit','Loop transition'];
+  const cue=[0,2.95,4.75];
+  const stamp=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
+  const deck=get('.workflow');
+  const cards=[...deck.querySelectorAll('.stage')];
+  // Use the untransformed top edge. Each scroll position has one angle,
+  // so scrolling back up reverses the motion without a timer or a click.
+  function onScroll(){
+    scheduled=false;
+    const stacked=mobile.matches;
+    const deckTop=deck.getBoundingClientRect().top;
+    const anchor=region.getBoundingClientRect().top+scrollY-24;
+    const flat=reduced.matches;
+    const planes=stacked ? cards : [deck];
+    const heights=planes.map(node=>node.offsetHeight);
+    const gap=stacked ? parseFloat(getComputedStyle(deck).rowGap) : 0;
+    let top=deckTop;
+    for(let i=0;i<planes.length;i++){
+      const plane=planes[i], h=heights[i];
+      const start=Math.max(0,top+scrollY-innerHeight*.94);
+      const span=stacked && i>0 ? Math.min(innerHeight*.35,300) : Math.max(1,Math.min(innerHeight*.46,anchor-start-2,520));
+      const progress=Math.min(1,Math.max(0,(scrollY-start)/span));
+      const tilt=(flat||plane.querySelector(':focus-visible')) ? 0 : 1-progress*progress*(3-2*progress);
+      const angle=tilt*(stacked?30:46);
+      const rad=angle*Math.PI/180;
+      const depth=Math.max(1,h*(stacked?4.5:3.4));
+      const bottomScale=1+tilt*(stacked ? .02 : .047);
+      const scale=bottomScale*(1-h*Math.sin(rad)/depth);
+      const visibleHeight=h*Math.cos(rad)*bottomScale;
+      plane.style.setProperty('--depth',depth+'px');
+      plane.style.setProperty('--scale',scale);
+      plane.style.setProperty('--angle',angle+'deg');
+      plane.style.setProperty('--offset',(visibleHeight-h)+'px');
+      top+=visibleHeight+gap;
+    }
+  }
+  function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(onScroll)}}
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',()=>{position();queue()});
+  // When a link jumps past the cards, allow for their expanded height.
+  function alignLibraryLink(){
+    onScroll();
+    const target=document.getElementById(location.hash.slice(1));
+    if(target && target.closest('#dc-root, .end, #faq, #free-skills'))target.scrollIntoView();
+  }
+  addEventListener('load',alignLibraryLink);
+  addEventListener('hashchange',alignLibraryLink);
+  reduced.addEventListener('change',queue);
+  deck.addEventListener('focusin',queue);
+  deck.addEventListener('focusout',queue);
+  const resize=new ResizeObserver(queue);
+  cards.forEach(card=>resize.observe(card));
+  const subjects=['Fashion','Music','Product','Film','Product','Sport','Color','Motion'];
+  let playing=false, frame, request=0;
+  function render(){
+    const t=scene.currentTime||0;
+    slider.value=t;
+    deck.style.setProperty('--played',Math.min(100,t/6*100)+'%');
+    duration.textContent='0'+stamp(t);
+    slider.setAttribute('aria-valuetext',stamp(t)+' of 0:06');
+  }
+  function seekBoth(t){
+    for(const video of videos)video.currentTime=t;
+    render();
+  }
+  function tick(){
+    if(!playing)return;
+    if(!slider.matches(':active')&&!raw.seeking&&!scene.seeking&&Math.abs(scene.currentTime-raw.currentTime)>.12)
+      raw.currentTime=scene.currentTime;
+    render();
+    frame=requestAnimationFrame(tick);
+  }
+  function updateState(on){
+    cancelAnimationFrame(frame);
+    playing=on;
+    deck.classList.toggle('playing',on);
+    for(const button of toggles)button.setAttribute('aria-label',on?'Pause comparison':'Play comparison');
+    run.firstElementChild.textContent=on?'Pause comparison':'Play before & after';
+    get('.edit-status').textContent=on?'Playing':'Demo';
+    if(on)tick();else render();
+  }
+  function play(on){
+    const id=++request;
+    if(!on){videos.forEach(v=>v.pause());updateState(false);return}
+    if(scene.ended||scene.currentTime>=5.99)seekBoth(0);
+    raw.currentTime=scene.currentTime;
+    updateState(true);
+    Promise.all(videos.map(v=>v.play())).catch(()=>{
+      if(id!==request)return;
+      play(false);
+      get('.edit-status').textContent='Retry';
+    });
+  }
+  function select(index){
+    play(false);
+    active=wrap(index,styles.length);
+    position();
+    const style=styles[active];
+    const name=style.name.toLowerCase();
+    get('#pack-name').textContent=name+'-edit.skill';
+    get('.source-kind').textContent=subjects[active];
+    get('.filename').textContent=name+'_01.mp4';
+    get('.result .attributes').replaceChildren(...style.tags.map(text=>{
+      const tag=document.createElement('span');tag.textContent=text;return tag;
+    }));
+    get('.file-name').textContent=style.title.toLowerCase().replaceAll(' ','-')+'.mp4';
+    get('.thumbnail').src=media(style.clip,'jpg');
+    videos.forEach((video,i)=>{
+      const key=i?style.clip:'raw-'+style.clip;
+      video.poster=media(key,'jpg');
+      video.src=media(key,'mp4');
+      video.setAttribute('aria-label',style.title+' · '+(i?style.name+' edit':'source clip'));
+      video.load();
+      if(!reduced.matches)video.animate([{opacity:.58},{opacity:1}],{duration:240});
+    });
+    render();
+    queue();
+  }
+  toggles.forEach(button=>button.onclick=()=>play(!playing));
+  const loop=get('.grade');
+  function setLoop(on){
+    loop.setAttribute('aria-checked',String(on));
+    loop.querySelector('span').textContent=on?'On':'Off';
+    videos.forEach(v=>v.loop=on);
+  }
+  loop.onclick=()=>setLoop(!scene.loop);
+  setLoop(true);
+  scene.onended=()=>play(false);
+  scene.onseeked=render;
+  slider.oninput=()=>seekBoth(Number(slider.value));
+  get('.open-post').onclick=()=>peek(3);
+  function peek(which){
+    play(false);
+    const style=styles[active];
+    const body=modal.querySelector('.excerpt');
+    modal.classList.toggle('post',which===3);
+    modal.querySelector('small').textContent=style.name.toLowerCase()+'-edit.skill  /  Preview';
+    modal.querySelector('h2').textContent=['SKILL.md','prompt.txt','Edit points',style.title+' · Post preview'][which];
+    body.replaceChildren();
+    if(which===3){
+      const post=document.createElement('video');
+      post.controls=true;
+      post.playsInline=true;
+      post.loop=scene.loop;
+      post.muted=true;
+      post.poster=scene.poster;
+      post.src=scene.src;
+      post.setAttribute('aria-label',style.title+' post preview');
+      body.append(post);
+      post.play().catch(()=>{});
+    }else if(which===2){
+      chapters.forEach((name,j)=>{
+        const button=document.createElement('button');
+        button.textContent=cue[j].toFixed(2)+'s · '+name+' — '+(j===1?style.beat:style.title);
+        button.onclick=()=>{
+          modal.close();
+          seekBoth(cue[j]);
+          result.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'});
+          result.querySelector('button').focus({preventScroll:true});
+        };
+        body.append(button);
+      });
+    }else body.textContent=which===0?style.rule:style.prompt;
+    modal.showModal();
+  }
+  shelf.querySelectorAll('[data-file]').forEach(button=>button.onclick=()=>peek(Number(button.dataset.file)));
+  modal.onclose=()=>{
+    const post=modal.querySelector('video');
+    if(post){post.pause();post.remove()}
   };
-  document.addEventListener('visibilitychange',schedule);
-  reduced.addEventListener('change',e=>playback(!e.matches));
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(rail);
-  playback(running);
-  move(0);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)});
+  document.querySelector('.fw').addEventListener('click',event=>{
+    if(event.target.closest('[data-reel],[data-panel]'))play(false);
+  });
+  select(active);
+  onScroll();
 })();
-</script>
 
+</script>
 
 <x-dc>
 <helmet>
@@ -1166,20 +1519,32 @@ button:focus-visible,a:focus-visible{outline:2px solid #EEFF6B;outline-offset:2p
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #F2EDE3; max-width: 1336px; margin: 0 auto; padding: 16px 16px 120px; display: flex; flex-direction: column; gap: 28px" data-canvas-width="1440" data-canvas-height="3000">
 
-<section id="skills" class="kits" aria-label="Agent skills"><div class="sr"><div class="sh"><div><h2>Featured Agent Skills</h2><p>Hand picked skills for better video editing.</p></div><button type="button" class="va" aria-expanded="false">View all skills &#8594;</button><div class="skill-arrows"><button type="button" data-shift="-1" aria-label="Previous featured skills">‹</button><button type="button" data-shift="1" aria-label="Next featured skills">›</button></div></div><div class="st"><button type="button" class="sk" data-name="Bold Caption Skill" data-note="Big captions with one highlighted word and punch-in zooms."><span class="pv" style="background:#1C1917;color:#fff"><small>SHORT VIDEO</small><b>Words that <u style="color:#FB923C">hit hard.</u></b><s style="background:#FB923C"></s></span><span class="ft"><strong>Bold Caption Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button><button type="button" class="sk" data-name="Product Launch Skill" data-note="Clean product reveal with smooth zooms and short text."><span class="pv" style="background:#EA580C;color:#fff"><small>LAUNCH</small><b>Your product, <u style="color:#1C1917">front row.</u></b><s style="background:#1C1917"></s></span><span class="ft"><strong>Product Launch Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button><button type="button" class="sk" data-name="Explainer Skill" data-note="Simple animated steps for faceless explainer videos."><span class="pv" style="background:#FFF4EC;color:#1C1917"><small>EXPLAINER</small><b>Hard ideas, <u style="color:#C2410C">made easy.</u></b><s style="background:#C2410C"></s></span><span class="ft"><strong>Explainer Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button><button type="button" class="sk" data-name="Data Story Skill" data-note="Animated charts and counting numbers."><span class="pv" style="background:#14342B;color:#fff"><small>CHARTS</small><b>Sales went <u style="color:#FDBA74">up 3x.</u></b><s style="background:#FDBA74"></s></span><span class="ft"><strong>Data Story Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button><button type="button" class="sk" data-name="Quote Motion Skill" data-note="Kinetic typography for quotes."><span class="pv" style="background:#2E3A55;color:#fff"><small>KINETIC TYPE</small><b>Say it <u style="color:#FBBF24">loud.</u></b><s style="background:#FBBF24"></s></span><span class="ft"><strong>Quote Motion Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button></div></div><div class="sr"><div class="sh"><div><h2>Free Agent Skills</h2><p>Copy one, paste it into your AI tool, and try it free.</p></div><button type="button" class="va" aria-expanded="false">View all skills &#8594;</button><div class="skill-arrows"><button type="button" data-shift="-1" aria-label="Previous free skills">‹</button><button type="button" data-shift="1" aria-label="Next free skills">›</button></div></div><div class="st"><button type="button" class="sk" data-name="Hook Maker Skill" data-note="A strong first three seconds with fast text."><span class="pv" style="background:#FFE8D6;color:#1C1917"><em>FREE</em><small>HOOKS</small><b>Stop the <u style="color:#C2410C">scroll.</u></b><s style="background:#C2410C"></s></span><span class="ft"><strong>Hook Maker Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button><button type="button" class="sk" data-name="Subtitle Skill" data-note="Clean, easy to read subtitles with timing."><span class="pv" style="background:#fff;color:#1C1917"><em>FREE</em><small>SUBTITLES</small><b>Read every <u style="color:#EA580C">word.</u></b><s style="background:#EA580C"></s></span><span class="ft"><strong>Subtitle Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button><button type="button" class="sk" data-name="Thumbnail Skill" data-note="Bright thumbnail layout with big words."><span class="pv" style="background:#7C2D12;color:#fff"><em>FREE</em><small>THUMBNAILS</small><b>Click <u style="color:#FED7AA">me.</u></b><s style="background:#FED7AA"></s></span><span class="ft"><strong>Thumbnail Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button><button type="button" class="sk" data-name="Sound Effects Skill" data-note="Where to place pops, whooshes and music."><span class="pv" style="background:#1C1917;color:#fff"><em>FREE</em><small>SOUND</small><b>Hear the <u style="color:#FDBA74">cut.</u></b><s style="background:#FDBA74"></s></span><span class="ft"><strong>Sound Effects Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button><button type="button" class="sk" data-name="Intro Skill" data-note="Short animated intro with your title."><span class="pv" style="background:#F6DFCF;color:#1C1917"><em>FREE</em><small>INTROS</small><b>Start <u style="color:#9A3412">strong.</u></b><s style="background:#9A3412"></s></span><span class="ft"><strong>Intro Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button></div></div></section>
+<section id="skills" class="kits" aria-label="Agent skills"><div class="sr"><div class="sh"><div><h2>Featured Agent Skills</h2><p>Handpicked skills for video editing.</p></div><button type="button" class="va" aria-expanded="false">View all skills &#8594;</button><div class="skill-arrows"><button type="button" data-shift="-1" aria-label="Previous featured skills">‹</button><button type="button" data-shift="1" aria-label="Next featured skills">›</button></div></div><div class="st">
+<button type="button" class="sk" aria-haspopup="dialog" aria-haspopup="dialog" data-name="Data Story Skill" data-note="Animated charts and counting numbers."><span class="pv" aria-hidden="true"><img class="skill-art" src="skill-cards/data-story.svg" alt="" width="800" height="450" loading="lazy" decoding="async"><span class="skill-screen"></span></span><span class="ft"><strong>Data Story Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button>
+<button type="button" class="sk" aria-haspopup="dialog" aria-haspopup="dialog" data-name="Product Launch Skill" data-note="Clean product reveal with smooth zooms and short text."><span class="pv" aria-hidden="true"><img class="skill-art" src="skill-cards/product-launch.svg" alt="" width="800" height="450" loading="lazy" decoding="async"><span class="skill-screen"></span></span><span class="ft"><strong>Product Launch Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button>
+<button type="button" class="sk" aria-haspopup="dialog" aria-haspopup="dialog" data-name="Bold Caption Skill" data-note="Big captions with one highlighted word and punch-in zooms."><span class="pv" aria-hidden="true"><img class="skill-art" src="skill-cards/bold-caption.svg" alt="" width="800" height="450" loading="lazy" decoding="async"><span class="skill-screen"></span></span><span class="ft"><strong>Bold Caption Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button>
+<button type="button" class="sk" aria-haspopup="dialog" aria-haspopup="dialog" data-name="Explainer Skill" data-note="Simple animated steps for faceless explainer videos."><span class="pv" aria-hidden="true"><img class="skill-art" src="skill-cards/explainer.svg" alt="" width="800" height="450" loading="lazy" decoding="async"><span class="skill-screen"></span></span><span class="ft"><strong>Explainer Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button>
+<button type="button" class="sk" aria-haspopup="dialog" aria-haspopup="dialog" data-name="Quote Motion Skill" data-note="Kinetic typography for quotes."><span class="pv" aria-hidden="true"><img class="skill-art" src="skill-cards/quote-motion.svg" alt="" width="800" height="450" loading="lazy" decoding="async"><span class="skill-screen"></span></span><span class="ft"><strong>Quote Motion Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button>
+</div></div><div class="sr" id="free-skills"><div class="sh"><div><h2>Free Agent Skills</h2><p>Copy one, paste it into your AI tool, and try it free.</p></div><button type="button" class="va" aria-expanded="false">View all skills &#8594;</button><div class="skill-arrows"><button type="button" data-shift="-1" aria-label="Previous free skills">‹</button><button type="button" data-shift="1" aria-label="Next free skills">›</button></div></div><div class="st">
+<button type="button" class="sk" aria-haspopup="dialog" aria-haspopup="dialog" data-name="Hook Maker Skill" data-note="A strong first three seconds with fast text."><span class="pv" aria-hidden="true"><img class="skill-art" src="skill-cards/hook-maker.svg" alt="" width="800" height="450" loading="lazy" decoding="async"><span class="skill-screen"></span></span><span class="ft"><strong>Hook Maker Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button>
+<button type="button" class="sk" aria-haspopup="dialog" aria-haspopup="dialog" data-name="Subtitle Skill" data-note="Clean, easy to read subtitles with timing."><span class="pv skill-still" aria-hidden="true"><img class="skill-art" src="motion/cuts/raw-9.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"><span class="timestamp">00:01:24,620</span><span class="caption-sample">Then the sky went quiet.</span><span class="skill-screen"></span></span><span class="ft"><strong>Subtitle Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button>
+<button type="button" class="sk" aria-haspopup="dialog" aria-haspopup="dialog" data-name="Thumbnail Skill" data-note="Bright thumbnail layout with big words."><span class="pv cover-sample" aria-hidden="true"><img class="skill-art" src="motion/cuts/raw-1.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"><span class="cover-type">NEW<br><span>DROP</span></span><span class="skill-screen"></span></span><span class="ft"><strong>Thumbnail Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button>
+<button type="button" class="sk" aria-haspopup="dialog" aria-haspopup="dialog" data-name="Sound Effects Skill" data-note="Where to place pops, whooshes and music."><span class="pv" aria-hidden="true"><img class="skill-art" src="skill-cards/sound-effects.svg" alt="" width="800" height="450" loading="lazy" decoding="async"><span class="skill-screen"></span></span><span class="ft"><strong>Sound Effects Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button>
+<button type="button" class="sk" aria-haspopup="dialog" aria-haspopup="dialog" data-name="Intro Skill" data-note="Short animated intro with your title."><span class="pv" aria-hidden="true"><img class="skill-art" src="skill-cards/intro.svg" alt="" width="800" height="450" loading="lazy" decoding="async"><span class="skill-screen"></span></span><span class="ft"><strong>Intro Skill</strong><span class="lg" aria-label="Works with Claude, ChatGPT, Codex, Cursor and more"><i data-tool="claude">C</i><i data-tool="chatgpt">G</i><i data-tool="codex">Cx</i><i data-tool="cursor">Cu</i><i>+3</i></span></span></button>
+</div></div></section>
 
-<div class="library-head" id="motion-heading"><h2>Motion gallery</h2>
+<div class="library-head" id="motion-heading"><h2 id="motion-title">Motion gallery</h2>
 <span>{{ resultText }}</span>
 </div>
 
-<main id="showcase">
+<main id="showcase" aria-labelledby="motion-title">
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2"><div class="{{ g.cls }}"><button type="button" class="sl-btn prev" data-slide="prev" aria-label="Slide back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="track">
 <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="10">
 <article id="{{ c.anchor }}" style="break-inside: avoid; margin-bottom: 24px">
 
 <sc-if value="{{ c.isVideo }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div class="lift" role="img" aria-label="{{ c.alt }}" style="position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: {{ c.ratio }}; background: {{ c.bg }}">
+<div class="lift" role="img" aria-label="{{ c.alt }}" data-ratio="{{ c.ratio }}" style="position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: {{ c.ratio }}; background: {{ c.bg }}">
 <sc-if value="{{ c.ease }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 9% 7%; display: flex; flex-direction: column; justify-content: space-between"><div style="font-family: 'Source Serif 4', serif; font-style: italic; font-size: 17px">Six ways to get from A to B.</div><sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div style="display: flex; align-items: center; gap: 10px; font-size: 10px"><span style="width: 56px">{{ r.name }}</span><div style="position: relative; flex: 1; height: 1px; background: #ccc"><span style="position: absolute; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: {{ r.color }}; animation: slide 2s {{ r.timing }} infinite alternate; animation-play-state: {{ play }}"></span></div></div></sc-for></div></sc-if>
 <sc-if value="{{ c.type }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 800; font-size: 30px; line-height: 1; animation: pulse 1.6s ease-in-out infinite alternate; animation-play-state: {{ play }}">EVERY FRAME<br>ON PURPOSE</div></sc-if>
 <sc-if value="{{ c.player }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 12%; right: 12%; top: 28%; background: #1C1917; color: #fff; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 18px 30px rgba(20,20,19,.25)"><div style="display: flex; gap: 12px; align-items: center"><div style="width: 48px; height: 48px; border-radius: 10px; background: linear-gradient(135deg,#F2C6A0,#EEFF6B,#7C2D12)"></div><div style="font-size: 13px">motion study 02<div style="color: #aaa; font-size: 11px">made in code</div></div></div><div style="position: relative; height: 3px; background: #444"><span style="position: absolute; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: slide 6s linear infinite; animation-play-state: {{ play }}"></span></div><div style="text-align: center; letter-spacing: 12px">⏮ ⏸ ⏭</div></div></sc-if>
@@ -1202,6 +1567,55 @@ button:focus-visible,a:focus-visible{outline:2px solid #EEFF6B;outline-offset:2p
 </sc-for>
 </div><button type="button" class="sl-btn next" data-slide="next" aria-label="Slide forward"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></sc-for>
 </main>
+
+<section id="install-skills" aria-labelledby="install-heading">
+  <div class="install-shell">
+    <div class="install-intro">
+      <span class="install-kicker">Install</span>
+      <h2 id="install-heading">One prompt installs<br><span>any skill</span> you own.</h2>
+      <p>Choose your agent and copy the setup prompt. You’ll review the permissions before adding a skill to your project.</p>
+      <div class="install-agents" role="group" aria-label="Choose your agent">
+        <button type="button" data-agent="Claude Code" aria-pressed="true"><img alt="" width="22" height="22" src="skill-cards/install-claude.svg">Claude Code</button>
+        <button type="button" data-agent="Cursor" aria-pressed="false"><img alt="" width="22" height="22" src="skill-cards/cursor.svg">Cursor</button>
+        <button type="button" data-agent="Codex" aria-pressed="false"><img alt="" width="22" height="22" src="skill-cards/install-codex.svg">Codex</button>
+        <button type="button" data-agent="Windsurf" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.85" aria-hidden="true"><path d="M2 15Q10 4 20 10M3 18Q12 6 22 14M7 18Q14 11 22 18M5 9Q10 4 18 6"/></svg>Windsurf</button>
+        <button type="button" data-agent="Aider" aria-pressed="false"><svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>Aider</button>
+        <button type="button" data-agent="Any agent" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Any agent</button>
+      </div>
+    </div>
+    <div class="install-panel">
+      <div class="install-top">
+        <div class="install-target" aria-live="polite"><img alt="" width="30" height="30" src="skill-cards/install-claude.svg"><span>Paste into Claude Code</span></div>
+        <button type="button" class="install-copy">
+          <svg viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" fill="none" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2.6"/><path d="M8 8V5.5A2.5 2.5 0 0 1 10.5 3h8A2.5 2.5 0 0 1 21 5.5v8a2.5 2.5 0 0 1-2.5 2.5H16"/></svg>
+          <span aria-live="polite">Copy</span>
+        </button>
+      </div>
+      <div class="install-body">
+        <div class="install-prompt">
+          <span class="install-request">Install this skill for Claude Code</span>
+          <label class="install-file"><select aria-label="Choose a sample skill">
+            <option>kinetic-edit.skill</option>
+            <option>editorial-edit.skill</option>
+            <option>neon-edit.skill</option>
+            <option>glass-edit.skill</option>
+            <option>cinematic-edit.skill</option>
+            <option>minimal-edit.skill</option>
+            <option>impact-edit.skill</option>
+            <option>playful-edit.skill</option>
+          </select><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 6 5 5 5-5"/></svg></label>
+          <span class="install-instructions">Review the file and ask for my approval before making changes to this project.</span>
+        </div>
+        <div class="install-notice"><span>Preview only</span>Automatic installation is coming soon.</div>
+      </div>
+    </div>
+    <ol class="install-steps" aria-label="How installation works">
+      <li><span aria-hidden="true"><b>1</b></span><div><h3>Paste</h3><p>Copy the prompt and paste it into your agent.</p></div></li>
+      <li><span aria-hidden="true"><b>2</b></span><div><h3>Approve</h3><p>Check the skill’s source and review the permissions.</p></div></li>
+      <li><span aria-hidden="true"><b>3</b></span><div><h3>Install</h3><p>Your agent adds the skill to your project and confirms it’s ready.</p></div></li>
+    </ol>
+  </div>
+</section>
 
 <sc-if value="{{ showThumbs }}" hint-placeholder-val="{{ false }}"><div class="library-head"><h2>Thumbnail prompts</h2><span>{{ thumbs.length }} designs</span></div><div id="thumbnails" class="thumbs" style="column-width:280px;column-gap:24px">
 <sc-for list="{{ thumbs }}" as="h" hint-placeholder-count="16"><article style="break-inside:avoid;margin-bottom:24px"><div style="display:flex;flex-direction:column;gap:10px">
@@ -1243,10 +1657,14 @@ v('tiles','1/1','#1C1917','Claude','Prompt','Shapes',20,'Colour rhythm')
 ];
 const cards = [...all];
 
-const portrait = c => c.ratio && Number(c.ratio.split('/')[0]) < Number(c.ratio.split('/')[1]);
+const format = c => { const [width,height]=c.ratio.split('/').map(Number);return Math.sign(width-height); };
 return {
 accent: this.props.accent ?? '#EEFF6B',
-groups: [{ cls: 'slider', items: cards.filter(c => !portrait(c)) }, { cls: 'slider tall', items: cards.filter(portrait) }],
+groups: [
+ {cls:'slider wide',items:cards.filter(c=>format(c)>0)},
+ {cls:'slider tall',items:cards.filter(c=>format(c)<0)},
+ {cls:'slider square',items:cards.filter(c=>format(c)===0)}
+],
 showThumbs: true,
 thumbs: [{"title": "AI tools that save time", "big": "10 AI TOOLS", "small": "that save hours", "bg": "#1C1917", "fg": "#FFFFFF", "ac": "#EA580C", "ratio": "16/9", "x": "68%", "y": "18%", "w": "26%", "h": "46%", "rad": "50%", "rot": "0deg", "model": "Claude"}, {"title": "Morning routine", "big": "5 AM", "small": "my real routine", "bg": "#E8D5A8", "fg": "#1C1917", "ac": "#FDBA74", "ratio": "16/9", "x": "62%", "y": "14%", "w": "30%", "h": "54%", "rad": "50%", "rot": "0deg", "model": "Claude"}, {"title": "Budget phone review", "big": "WORTH IT?", "small": "budget phone test", "bg": "#2E3A55", "fg": "#FFFFFF", "ac": "#E9C46A", "ratio": "1/1", "x": "58%", "y": "42%", "w": "28%", "h": "66%", "rad": "18px", "rot": "12deg", "model": "Claude"}, {"title": "Easy pasta night", "big": "15 MIN", "small": "creamy pasta", "bg": "#D9601A", "fg": "#FFF6EC", "ac": "#E9C46A", "ratio": "4/5", "x": "22%", "y": "48%", "w": "56%", "h": "45%", "rad": "50%", "rot": "0deg", "model": "Claude"}, {"title": "Study with me", "big": "FOCUS", "small": "2 hour study session", "bg": "#4F6B58", "fg": "#FFFFFF", "ac": "#C9D6CC", "ratio": "16/9", "x": "70%", "y": "22%", "w": "22%", "h": "50%", "rad": "16px", "rot": "-8deg", "model": "Claude"}, {"title": "Travel on a budget", "big": "$50 A DAY", "small": "budget travel plan", "bg": "#C9D6CC", "fg": "#1C1917", "ac": "#EA580C", "ratio": "4/5", "x": "18%", "y": "50%", "w": "64%", "h": "40%", "rad": "200px 200px 0 0", "rot": "0deg", "model": "Claude"}, {"title": "Gym beginner guide", "big": "DAY 1", "small": "start here", "bg": "#EA580C", "fg": "#1C1917", "ac": "#FFFFFF", "ratio": "1/1", "x": "56%", "y": "48%", "w": "34%", "h": "34%", "rad": "50%", "rot": "0deg", "model": "Claude"}, {"title": "Money mistakes", "big": "STOP THIS", "small": "7 money mistakes", "bg": "#3A3350", "fg": "#FFFFFF", "ac": "#E9A38A", "ratio": "16/9", "x": "72%", "y": "26%", "w": "20%", "h": "42%", "rad": "12px", "rot": "14deg", "model": "Claude"}, {"title": "Podcast episode", "big": "EP. 12", "small": "honest talk", "bg": "#FFE8D6", "fg": "#1C1917", "ac": "#6A7BA8", "ratio": "1/1", "x": "54%", "y": "46%", "w": "36%", "h": "36%", "rad": "50%", "rot": "0deg", "model": "Claude"}, {"title": "Game highlights", "big": "1 vs 5", "small": "clutch moments", "bg": "#1b0f0d", "fg": "#FFFFFF", "ac": "#9A3412", "ratio": "16/9", "x": "66%", "y": "16%", "w": "28%", "h": "62%", "rad": "8px", "rot": "18deg", "model": "Claude"}, {"title": "Room makeover", "big": "BEFORE / AFTER", "small": "small room ideas", "bg": "#DDD3C0", "fg": "#1C1917", "ac": "#8FA58F", "ratio": "4/5", "x": "20%", "y": "46%", "w": "60%", "h": "42%", "rad": "20px", "rot": "-4deg", "model": "Claude"}, {"title": "Learn to code", "big": "CODE IT", "small": "your first website", "bg": "#1C1917", "fg": "#E9C46A", "ac": "#6A7BA8", "ratio": "16/9", "x": "67%", "y": "20%", "w": "26%", "h": "48%", "rad": "14px", "rot": "-10deg", "model": "Claude"}, {"title": "Photo editing tips", "big": "PRO LOOK", "small": "edit in 3 steps", "bg": "#7C2D12", "fg": "#FFF6EC", "ac": "#F2C6A0", "ratio": "1/1", "x": "50%", "y": "46%", "w": "40%", "h": "40%", "rad": "24px", "rot": "8deg", "model": "Claude"}, {"title": "Online shop launch", "big": "FIRST SALE", "small": "open your shop", "bg": "#FFF4EC", "fg": "#1C1917", "ac": "#EA580C", "ratio": "16/9", "x": "68%", "y": "30%", "w": "25%", "h": "44%", "rad": "10px", "rot": "6deg", "model": "Claude"}, {"title": "Book summary", "big": "3 LESSONS", "small": "from one great book", "bg": "#FFF7ED", "fg": "#7A351D", "ac": "#EA580C", "ratio": "4/5", "x": "28%", "y": "48%", "w": "44%", "h": "44%", "rad": "6px", "rot": "-6deg", "model": "Claude"}, {"title": "Night city vlog", "big": "AFTER DARK", "small": "city night walk", "bg": "#1E2440", "fg": "#FFFFFF", "ac": "#E9C46A", "ratio": "16/9", "x": "72%", "y": "12%", "w": "18%", "h": "34%", "rad": "50%", "rot": "0deg", "model": "Claude"}],
 resultText: all.length + ' videos',
@@ -1267,10 +1685,10 @@ rows: [['linear','#F2EDE3','linear'],['ease-in-out','#6A7BA8','ease-in-out'],['e
 .slider .track{display:flex;align-items:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .slider .track::-webkit-scrollbar{display:none}
 .slider article{flex:0 0 min(320px,82%);margin-bottom:0!important;scroll-snap-align:start}
-.slider article .lift{aspect-ratio:4/3!important}
+
 .sl-btn{position:absolute;z-index:3;top:98px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #34312B;background:#1A1916;color:#F2EDE3;cursor:pointer;box-shadow:0 8px 22px rgba(20,20,19,.2)}
 .slider.tall article{flex-basis:min(270px,72%)}
-.slider.tall article .lift{aspect-ratio:4/5!important}
+
 .slider.tall .sl-btn{top:147px}
 .sl-btn.prev{left:-12px}.sl-btn.next{right:-12px}
 .more-btn{min-height:48px;padding:0 32px;border-radius:999px;border:1px solid #34312B;background:#F2EDE3;color:#FFFFFF;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(20,20,19,.18);transition:transform .2s}
@@ -1321,6 +1739,8 @@ html.qv-lock{overflow:hidden}
 .qv-nav{position:sticky;bottom:0;background:#1A1916}
 }
 </style>
+<script src="motion/videos.js"></script>
+<script src="motion/gallery.js"></script>
 <script>
 (function(){
 if(window.__qv)return;window.__qv=1;
@@ -1346,6 +1766,7 @@ var D={
 'Signal':['Particles','High','Dec 5, 2026','Show a signal as rings pulsing outward from a bright centre.'],
 'Serif in motion':['Kinetic type','High','Dec 4, 2026','Animate an elegant italic serif greeting on a clay background.'],
 'Colour rhythm':['Shapes','Medium','Dec 3, 2026','Make nine colour tiles pulse in a steady rhythm on black.']};
+window.setupMotionGallery(D);
 var M={"AI tools that save time": ["Tech", "High", "Dec 20, 2026", "Design a 16:9 thumbnail for \"AI tools that save time\". Big headline: \"10 AI TOOLS\". Small line: \"that save hours\". Background colour #1C1917, text colour #FFFFFF, accent colour #EEFF6B. Keep it bold, clean and easy to read on a phone."], "Morning routine": ["Lifestyle", "Medium", "Dec 19, 2026", "Design a 16:9 thumbnail for \"Morning routine\". Big headline: \"5 AM\". Small line: \"my real routine\". Background colour #E8D5A8, text colour #1C1917, accent colour #FDBA74. Keep it bold, clean and easy to read on a phone."], "Budget phone review": ["Tech", "High", "Dec 18, 2026", "Design a 1:1 thumbnail for \"Budget phone review\". Big headline: \"WORTH IT?\". Small line: \"budget phone test\". Background colour #2E3A55, text colour #FFFFFF, accent colour #E9C46A. Keep it bold, clean and easy to read on a phone."], "Easy pasta night": ["Food", "Medium", "Dec 17, 2026", "Design a 4:5 thumbnail for \"Easy pasta night\". Big headline: \"15 MIN\". Small line: \"creamy pasta\". Background colour #D9601A, text colour #FFF6EC, accent colour #E9C46A. Keep it bold, clean and easy to read on a phone."], "Study with me": ["Education", "Medium", "Dec 16, 2026", "Design a 16:9 thumbnail for \"Study with me\". Big headline: \"FOCUS\". Small line: \"2 hour study session\". Background colour #4F6B58, text colour #FFFFFF, accent colour #C9D6CC. Keep it bold, clean and easy to read on a phone."], "Travel on a budget": ["Travel", "High", "Dec 15, 2026", "Design a 4:5 thumbnail for \"Travel on a budget\". Big headline: \"$50 A DAY\". Small line: \"budget travel plan\". Background colour #C9D6CC, text colour #1C1917, accent colour #EEFF6B. Keep it bold, clean and easy to read on a phone."], "Gym beginner guide": ["Fitness", "High", "Dec 14, 2026", "Design a 1:1 thumbnail for \"Gym beginner guide\". Big headline: \"DAY 1\". Small line: \"start here\". Background colour #EEFF6B, text colour #1C1917, accent colour #FFFFFF. Keep it bold, clean and easy to read on a phone."], "Money mistakes": ["Finance", "Max", "Dec 13, 2026", "Design a 16:9 thumbnail for \"Money mistakes\". Big headline: \"STOP THIS\". Small line: \"7 money mistakes\". Background colour #3A3350, text colour #FFFFFF, accent colour #E9A38A. Keep it bold, clean and easy to read on a phone."], "Podcast episode": ["Podcast", "Medium", "Dec 12, 2026", "Design a 1:1 thumbnail for \"Podcast episode\". Big headline: \"EP. 12\". Small line: \"honest talk\". Background colour #24221D, text colour #1C1917, accent colour #6A7BA8. Keep it bold, clean and easy to read on a phone."], "Game highlights": ["Gaming", "High", "Dec 11, 2026", "Design a 16:9 thumbnail for \"Game highlights\". Big headline: \"1 vs 5\". Small line: \"clutch moments\". Background colour #1b0f0d, text colour #FFFFFF, accent colour #EEFF6B. Keep it bold, clean and easy to read on a phone."], "Room makeover": ["Design", "Medium", "Dec 10, 2026", "Design a 4:5 thumbnail for \"Room makeover\". Big headline: \"BEFORE / AFTER\". Small line: \"small room ideas\". Background colour #DDD3C0, text colour #1C1917, accent colour #8FA58F. Keep it bold, clean and easy to read on a phone."], "Learn to code": ["Education", "High", "Dec 9, 2026", "Design a 16:9 thumbnail for \"Learn to code\". Big headline: \"CODE IT\". Small line: \"your first website\". Background colour #1C1917, text colour #E9C46A, accent colour #6A7BA8. Keep it bold, clean and easy to read on a phone."], "Photo editing tips": ["Design", "Medium", "Dec 8, 2026", "Design a 1:1 thumbnail for \"Photo editing tips\". Big headline: \"PRO LOOK\". Small line: \"edit in 3 steps\". Background colour #7C2D12, text colour #FFF6EC, accent colour #F2C6A0. Keep it bold, clean and easy to read on a phone."], "Online shop launch": ["Business", "High", "Dec 7, 2026", "Design a 16:9 thumbnail for \"Online shop launch\". Big headline: \"FIRST SALE\". Small line: \"open your shop\". Background colour #24221D, text colour #1C1917, accent colour #EEFF6B. Keep it bold, clean and easy to read on a phone."], "Book summary": ["Education", "Medium", "Dec 6, 2026", "Design a 4:5 thumbnail for \"Book summary\". Big headline: \"3 LESSONS\". Small line: \"from one great book\". Background colour #24221D, text colour #7A351D, accent colour #EEFF6B. Keep it bold, clean and easy to read on a phone."], "Night city vlog": ["Travel", "High", "Dec 5, 2026", "Design a 16:9 thumbnail for \"Night city vlog\". Big headline: \"AFTER DARK\". Small line: \"city night walk\". Background colour #1E2440, text colour #FFFFFF, accent colour #E9C46A. Keep it bold, clean and easy to read on a phone."]};for(var key in M)D[key]=M[key];
 var TS='\n\nStyle: premium, high contrast, one clear focal point.\nText: 2 to 4 big words, no spelling mistakes.\nLayout: keep safe space at the edges and bottom right corner.';
 var STRONG='\n\nLength: 8 seconds, seamless loop.\nStyle: clean, premium, lots of empty space, 3 to 4 colours.\nMotion: smooth easing, small delays between elements, no sudden jumps.\nQuality: 60 fps, readable on a phone, respect reduced-motion settings.';
@@ -1374,7 +1795,7 @@ if(a==='copy'){var done=function(ok){b.textContent=ok?'Copied':'Press Ctrl+C';se
 var old=function(){t.select();done(document.execCommand('copy'))};
 navigator.clipboard?navigator.clipboard.writeText(t.value).then(function(){done(true)},old):old()}
 });
-dlg.addEventListener('keydown',function(e){if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+dlg.addEventListener('keydown',function(e){if(e.target.matches('textarea,video'))return;if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
 dlg.addEventListener('close',function(){document.documentElement.classList.remove('qv-lock');$('.qv-stage').innerHTML='';if(opener&&opener.isConnected)opener.focus({preventScroll:true})});
 window.addEventListener('resize',function(){if(dlg.open)fit()});
 }
@@ -1389,36 +1810,66 @@ var k=Math.min(s.clientWidth/a.offsetWidth,s.clientHeight/a.offsetHeight);
 a.style.transform='translate(-50%,-50%) scale('+k+')';
 }
 function text(){
-var t=$('.qv-text');t.value=base+(strong?(list[i].classList.contains('thumb')?TS:STRONG):'');
-$('.qv-strong').innerHTML=(strong?'<span>Show the original prompt</span>':'<span>✦ A stronger version of this prompt</span>')+'<span aria-hidden="true">→</span>';
+var t=$('.qv-text');
+const tune=list[i].motion?'\n\nKeep the subject and any text inside the safe area. Specify the timing for each entrance, hold and exit. Match the opening and closing frames, including the direction and speed of each moving element.':STRONG;
+t.value=base+(strong?(list[i].classList.contains('thumb')?TS:tune):'');
+$('.qv-strong').innerHTML=(strong?'<span>Show original prompt</span>':'<span>✦ '+(list[i].motion?'Add motion details':'Add layout details')+'</span>')+'<span aria-hidden="true">→</span>';
 t.style.height='auto';t.style.height=t.scrollHeight+2+'px';
 }
 function go(n){
 if(n<0||n>=list.length)return;i=n;strong=false;
 var card=list[i],title=card.getAttribute('aria-label'),row=card.parentNode.lastElementChild.lastElementChild;
 var meta=(row?row.textContent:'').split('·').map(function(x){return x.trim()});
+var info=card.motion;
 var d=D[title]||['Motion','High','—','Make a short motion video called "'+title+'".'];
-base=d[3];
+base=info?info.prompt:d[3];
 $('#qv-title').textContent=title;
-$('.qv-chips').innerHTML='';[d[0],meta[1]].forEach(function(x){if(x){var c=document.createElement('span');c.textContent=x;$('.qv-chips').appendChild(c)}});
+$('.qv-chips').innerHTML='';(info?[info.category || 'Video',info.format,info.duration]:[d[0],meta[1]]).forEach(function(x){if(x){var c=document.createElement('span');c.textContent=x;$('.qv-chips').appendChild(c)}});
 $('.qv-meta').innerHTML='<dt>Model</dt><dd></dd><dt>Effort</dt><dd></dd><dt>Posted</dt><dd></dd>';
 [meta[0],d[1],d[2]].forEach(function(x,k){dlg.querySelectorAll('.qv-meta dd')[k].textContent=x||'—'});
+if(info){
+  const details=$('.qv-meta');
+  details.replaceChildren();
+  const fields=[['Format',info.format],['Tool',info.tool]];
+  if(info.src)fields.push(['Size',info.width+' × '+info.height]);
+  fields.forEach(([name,value])=>{
+    if(!value)return;
+    const term=document.createElement('dt'),desc=document.createElement('dd');
+    term.textContent=name;desc.textContent=value;details.append(term,desc);
+  });
+}
+const stage=$('.qv-stage');
+const oldVideo=stage.querySelector('video');
+if(oldVideo)oldVideo.pause();
+if(info && info.src){
+  card.querySelector('video').pause();
+  const film=document.createElement('video');
+  film.className='qv-video';film.controls=true;film.playsInline=true;film.loop=true;film.muted=true;
+  film.setAttribute('aria-label',title);
+  film.src=info.src;
+  if(info.poster)film.poster=info.poster;
+  stage.replaceChildren(film);
+  if(playing)film.play().catch(()=>{});
+}else{
 var art=card.cloneNode(true);art.className='qv-art';$('.qv-play').style.visibility=card.classList.contains('thumb')?'hidden':'';art.removeAttribute('tabindex');art.setAttribute('role','img');
-art.style.width=card.offsetWidth+'px';art.style.height=card.offsetHeight+'px';art.style.position='absolute';art.style.aspectRatio='auto';
-$('.qv-stage').innerHTML='';$('.qv-stage').appendChild(art);
-$('.qv-text').readOnly=true;$('[data-a=edit]').textContent='Customize';
+art.style.width=(card.offsetWidth||320)+'px';art.style.height=(card.offsetHeight||(info?320*info.height/info.width:240))+'px';art.style.position='absolute';art.style.aspectRatio='auto';
+stage.replaceChildren(art);
+}
+$('.qv-body').scrollTop=0;dlg.scrollTop=0;$('.qv-text').readOnly=true;$('[data-a=edit]').textContent='Customize';
 $('[data-a=prev]').disabled=i===0;$('[data-a=next]').disabled=i===list.length-1;
 fit();state();text();
 }
 function open(card){
 if(!dlg)build();
-list=[].slice.call(document.querySelectorAll(':is(main,.thumbs) article .lift'));opener=card;
-playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scope=card.closest('main')?'#showcase':'#thumbnails';
+list=Array.from(document.querySelectorAll(scope+' article .lift')).filter(c=>!c.closest('[hidden]')||c===card);
+opener=card;
+playing=!matchMedia('(prefers-reduced-motion: reduce)').matches && !card.closest('.freeze');
 var live=card.querySelector('[style*="animation-play-state"]');if(live&&live.style.animationPlayState==='paused')playing=false;
 document.documentElement.classList.add('qv-lock');dlg.showModal();go(list.indexOf(card));
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.sl-btn');if(!b)return;var t=b.parentNode.querySelector('.track');t.scrollBy({left:(b.dataset.slide==='next'?1:-1)*t.clientWidth*.8,behavior:'smooth'})});
-function hit(e){var a=e.target.closest&&e.target.closest(':is(main,.thumbs) article');return a&&a.querySelector('.lift')}
+function hit(e){if(e.target.closest('.clip-copy'))return null;var a=e.target.closest&&e.target.closest(':is(main,.thumbs) article');return a&&a.querySelector('.lift')}
 document.addEventListener('click',function(e){var c=hit(e);if(c)open(c)});
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches(':is(main,.thumbs) article .lift')){e.preventDefault();open(e.target)}});
 function mark(){document.querySelectorAll(':is(main,.thumbs) article .lift:not([tabindex])').forEach(function(c){c.tabIndex=0;c.setAttribute('role','button')})}
@@ -1457,7 +1908,7 @@ const skillPrompts = {
 document.addEventListener('click',function(e){
 var o=e.target.closest&&e.target.closest('.kit,.sk');if(!o)return;
 var d=document.getElementById('orb-d');
-if(!d){d=document.createElement('dialog');d.id='orb-d';d.innerHTML='<h2></h2><p></p><pre></pre><button data-c>Copy prompt</button><button data-x>Close</button>';document.body.appendChild(d);
+if(!d){d=document.createElement('dialog');d.id='orb-d';d.setAttribute('aria-labelledby','skill-title');d.innerHTML='<h2 id="skill-title"></h2><p></p><pre></pre><button data-c aria-live="polite">Copy prompt</button><button data-x>Close</button>';document.body.appendChild(d);
 d.addEventListener('click',function(ev){var t=ev.target;if(t===d||t.hasAttribute('data-x'))d.close();if(t.hasAttribute('data-c')){var x=d.querySelector('pre').textContent,fail=function(){t.textContent='Select the text to copy'};navigator.clipboard?navigator.clipboard.writeText(x).then(function(){t.textContent='Copied'},fail):fail()}})}
 d.querySelector('h2').textContent=o.dataset.name;d.querySelector('p').textContent=o.dataset.note;
 d.querySelector('pre').textContent=skillPrompts[o.dataset.name] || o.dataset.note;
@@ -1470,15 +1921,9 @@ d.querySelector('[data-c]').textContent='Copy prompt';d.showModal()});
 .kits .sh h2{margin:0;font:700 22px 'Inter Tight',Inter,sans-serif}
 .sh p{margin:6px 0 0;color:#ABA79E;font-size:14px}
 .va{min-height:44px;border:0;background:none;color:#F2EDE3;font-weight:600;font-size:14px}
-.st{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:16px 2px 4px}
+.st{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:16px 0 4px}
 .st.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));overflow:visible}
 .sk{flex:0 0 min(320px,82%);min-width:0;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;color:#F2EDE3;font-family:Inter,system-ui,sans-serif}
-.pv{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;aspect-ratio:16/9;padding:22px;border-radius:18px;border:1px solid #34312B;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.sk:hover .pv{transform:translateY(-4px);box-shadow:0 14px 30px rgba(154,52,18,.16)}
-.pv small{font-size:10px;letter-spacing:.12em;opacity:.8}
-.pv b{font:800 30px/1.1 'Inter Tight',Inter,sans-serif}.pv u{text-decoration:none}
-.pv s{width:44%;height:4px;border-radius:4px}
-.pv em{position:absolute;top:10px;left:10px;background:#FDE68A;color:#F2EDE3;font:700 11px Inter,sans-serif;padding:5px 10px;border-radius:999px}
 .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 2px}
 .ft strong{font-size:15px;font-weight:600}
 .lg{display:flex;flex:none}
@@ -1506,7 +1951,7 @@ var b=e.target.closest&&e.target.closest('.va');if(!b)return;
 var all=b.closest('.sr').querySelector('.st').classList.toggle('all');
 b.setAttribute('aria-expanded',all);b.textContent=all?'Show less':'View all skills \u2192';
 });
-function put(){document.querySelectorAll('.lg i[data-tool]').forEach(function(i){var s=LOGOS[i.dataset.tool];if(s&&!i.querySelector('img')){i.textContent='';var m=new Image();m.src=s;m.alt='';i.appendChild(m)}})}
+function put(){document.querySelectorAll('.lg i[data-tool]').forEach(function(i){var s=LOGOS[i.dataset.tool];if(s&&!i.querySelector('img')){i.textContent='';var m=new Image();m.src=s;m.alt='';m.width=16;m.height=16;i.appendChild(m)}})}
 setTimeout(put,800);setTimeout(put,2500);
 })();
 </script>
@@ -1520,8 +1965,6 @@ a:hover{color:#EEFF6B}
 #sp a{color:#F2EDE3}#sp a:hover{background:#24221D;color:#EEFF6B}
 #sp a[aria-current]{background:#EEFF6B;color:#12110F}
 .va{color:#F2EDE3}.lg i{border-color:#12110F;background:#F2EDE3;color:#12110F}
-.pv{border:1px solid #34312B}
-.pv em{background:#EEFF6B;color:#12110F}
 #orb-d,#orb-d button{color:#F2EDE3;background:#1A1916}
 #qv{background:#1A1916;color:#F2EDE3}
 </style>
@@ -1727,12 +2170,8 @@ body [data-canvas-width],.end {box-sizing:border-box;max-width:2160px!important;
  .st .sk {flex-basis:calc((100% - 60px)/4)}
 }
 .st .sk {container-type:inline-size}
-.st .pv {box-sizing:border-box;padding:clamp(14px,7cqw,26px);gap:clamp(6px,3cqw,12px)}
-.st .pv b {font:800 clamp(21px,9.4cqw,40px)/1.1 Inter,Arial,sans-serif;letter-spacing:-.045em}
-.st .ft strong {font-size:clamp(12px,5cqw,15px)}
 @container (max-width:275px) {
  .st .lg i {width:15px;height:15px}
- .st .pv em {left:auto;right:9px;font-size:9px}
 }
 .sh .va {margin-left:auto}
 .skill-arrows {display:flex;gap:6px}
@@ -1780,7 +2219,7 @@ body :focus-visible {outline:2px solid var(--leaf);outline-offset:2px}
 }
 @media(max-width:760px) {
  :root {--gutter:16px}
- .kits .sh h2,.library-head h2,.fw-rail h2 {font-size:20px}
+ .kits .sh h2,.library-head h2 {font-size:20px}
  .sh {display:grid;grid-template-columns:1fr auto;position:relative;align-items:start}
  .sh p {grid-column:1/-1}
  .sh>div {display:contents}
@@ -1796,14 +2235,137 @@ body :focus-visible {outline:2px solid var(--leaf);outline-offset:2px}
 @media(prefers-reduced-motion:reduce) {
  #showcase *, .sk *, .thumb * {animation-play-state:paused!important;transition:none!important}
 }
+/* Shared preview frames for both agent skill shelves. */
+#skills .sk {display:flex;flex-direction:column;align-items:stretch;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#skills .pv {
+  position:relative;isolation:isolate;display:block;aspect-ratio:16/9;overflow:hidden;
+  border-radius:clamp(14px,5.2cqw,26px);background:#151618;
+}
+#skills .pv::after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #ffffff36,inset 0 1px 1px #ffffff1a;
+}
+.skill-art {
+  display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .55s cubic-bezier(.2,.75,.22,1);
+}
+.skill-screen {
+  position:absolute;top:4.6%;right:2.8%;display:grid;place-items:center;width:clamp(21px,6.4cqw,30px);
+  aspect-ratio:1;border-radius:50%;background:#08080889;box-shadow:0 5px 14px #10111530;
+  color:#fff;transition:transform .32s ease;
+}
+.skill-screen::before {
+  content:"";width:56%;height:56%;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' fill='none' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 4h20M4 4v12h16V4m-8 12v3m-4 3 4-3 4 3'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.skill-screen::after {
+  content:"↗";position:absolute;opacity:0;font:500 1.1em/1 Inter,Arial,sans-serif;transition:opacity .2s;
+}
+#skills .ft {gap:5px;padding:clamp(8px,2.35cqw,12px) 0 8px;line-height:1.3}
+#skills .ft strong {font:550 clamp(12px,3.45cqw,15px)/1.3 Inter,Arial,sans-serif;letter-spacing:-.026em;color:#e6e6e7;min-width:0}
+#skills .lg {background:transparent;padding:0}
+#skills .lg i {width:clamp(15px,5.1cqw,21px);height:auto;aspect-ratio:1;box-sizing:border-box;margin-left:-4px;background:#252527;border:1px solid #131315;color:#dfdfdf}
+#skills .lg i:first-child {margin-left:0}
+#skills .lg img {width:72%;height:72%;object-fit:contain;border-radius:50%}
+#skills .lg [data-tool=chatgpt] img {background:#eee}
+#skills .sk:focus-visible {outline:none}
+#skills .sk:focus-visible .pv::after {box-shadow:inset 0 0 0 3px var(--leaf)}
+#skills .sk:is(:hover,:focus-visible) .ft strong {color:white}
+#skills :is(.va,.skill-arrows button):focus-visible {outline:2px solid var(--leaf);outline-offset:2px}
+#skills .skill-still .skill-art {object-position:center 47%}
+#skills .skill-still::before {position:absolute;inset:0;content:"";z-index:1;background:linear-gradient(180deg,#11090838,transparent 45%,#09040bc9)}
+#skills .skill-still :is(.skill-screen,.caption-sample,.timestamp) {z-index:2}
+.timestamp {position:absolute;top:7%;left:6%;font:500 1.7cqw/1.2 monospace;letter-spacing:.08em;color:white;text-shadow:0 1px 4px #000}
+.caption-sample {position:absolute;bottom:11%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#060606cf;color:white;border-radius:1cqw;padding:.32em .6em;font:550 3.65cqw/1.2 Inter,Arial,sans-serif;letter-spacing:-.02em}
+.cover-sample .skill-art {object-position:50% 38%}
+.cover-sample::before {content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(95deg,#16141ce6,transparent 66%)}
+.cover-type {position:absolute;z-index:2;bottom:12%;left:6%;font:900 italic 11cqw/.87 Inter,Arial,sans-serif;letter-spacing:-.075em;color:white}
+.cover-type span {color:#dcff63}
+.cover-sample .skill-screen {z-index:2}
+#orb-d {overscroll-behavior:contain}
+#orb-d button:focus-visible {outline:2px solid white;outline-offset:3px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #skills .sk:hover .skill-art {transform:scale(1.034)}
+  #skills .sk:hover .skill-screen {transform:scale(1.08)}
+  #skills .sk:hover .skill-screen::before {opacity:0}
+  #skills .sk:hover .skill-screen::after {opacity:1}
+}
+@media (max-width:760px) {
+  #skills .sh .skill-arrows {display:flex;grid-column:2;grid-row:2;justify-content:flex-end}
+  #skills .sh:has(.va[aria-expanded=true]) .skill-arrows {display:none}
+  #skills .sh p {grid-column:1;align-self:center;margin-top:0}
+  #skills .skill-arrows button {height:32px;width:32px;font-size:20px}
+}
 </style>
+<section class="fw-faq" id="faq" aria-labelledby="faq-title">
+  <svg class="faq-contours" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" fill="none">
+    <path d="M1150 276C1124 -13 1176 67 1479 -37" stroke="#b8ed4f"/>
+    <path d="M1650 49C1350 210 1113 211 1124 622S1390 682 1674 862" stroke="#ff741d"/>
+    <path d="M1640 608Q1507 302 1230 456T1147 924" stroke="#ca6d1c" opacity=".57"/>
+    <path d="M-24 875C282 595 244 826 400 763S599 787 642 924" stroke="#9bc442" opacity=".57"/>
+    <path d="M1086 686h31m-15-15v30" stroke="#ff641b" stroke-width="2"/>
+  </svg>
+  <div class="faq-wrap">
+    <div class="faq-intro">
+      <div class="faq-label">Support</div>
+      <h2 id="faq-title">FA<span>Q<svg aria-hidden="true" viewBox="0 0 110 50" fill="none"><path d="M4 46Q42 31 86 36" stroke="currentColor" stroke-width="4.5"/><path d="M40 5h21l43 44H83z" fill="currentColor"/></svg></span></h2>
+      <p>Find answers about video editing skills, prompts and setup. New to Framewell? <a href="#free-skills">Try a free skill</a>.</p>
+      <div class="faq-actions">
+        <button type="button" class="faq-search" aria-haspopup="dialog">Search library
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+        </button>
+        <button type="button" class="faq-guide" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5C5.7 2.5 1.5 6.5 1.5 12c0 2.1.6 4 2.1 5.6L2 22l5.1-1.7c1.4.6 3 .9 4.9.9 6.3 0 10.5-3.9 10.5-9.2S18.3 2.5 12 2.5Z" fill="currentColor" stroke="none"/><path d="M7 12h.1m4.85 0h.1m4.85 0h.1" stroke="#151515" stroke-width="2.5"/></svg>
+          <span>Quick guide<small>How to use Framewell</small></span>
+        </button>
+      </div>
+      <a class="faq-tools" href="#install-skills">
+        <span class="faq-logos" aria-hidden="true">
+          <img alt="" src="skill-cards/install-claude.svg" width="40" height="40" loading="lazy">
+          <img alt="" src="skill-cards/cursor.svg" width="40" height="40" loading="lazy">
+          <img alt="" src="skill-cards/install-codex.svg" width="40" height="40" loading="lazy">
+        </span>
+        <span>Claude Code, Cursor &amp; Codex<small>Preview skill setup <span aria-hidden="true">↗</span></small></span>
+      </a>
+    </div>
+    <div class="faq-list">
+      <details name="framewell-faq" open>
+        <summary>How do I try a free editing skill?</summary>
+        <div class="faq-answer">
+          <p>Open <a href="#free-skills">Free Agent Skills</a>, pick a card and select <strong>Copy prompt</strong>. Paste it into your AI tool with your transcript or brief. For example, try Hook Maker with a transcript to get three openings for your video.</p>
+          <div class="faq-checks"><span>Free to try</span><span>No sign-up</span><span>Editable prompts</span></div>
+        </div>
+      </details>
+      <details name="framewell-faq">
+        <summary>What’s the difference between a skill and a prompt?</summary>
+        <div class="faq-answer"><p>A prompt gives your AI a specific task, like timing captions for one clip. A skill is a reusable set of instructions that an agent can apply across projects. The <a href="#gallery">style previews</a> show both the editing rules and a sample prompt.</p></div>
+      </details>
+      <details name="framewell-faq">
+        <summary>Can I edit my own footage here?</summary>
+        <div class="faq-answer"><p>Framewell shows sample edits. To work on your footage, choose a style, open its prompt and adapt it to your clip. Use it in an editing tool that accepts video, or ask your agent for a cut list you can follow in your editor.</p></div>
+      </details>
+      <details name="framewell-faq">
+        <summary>How do I reuse a Motion Gallery prompt?</summary>
+        <div class="faq-answer"><p>Filter the <a href="#showcase">Motion Gallery</a> by landscape, portrait or square. Open a clip, choose <strong>Customize</strong>, then change the subject, timing or colors. Select <strong>Copy</strong> and paste your version into your AI tool.</p></div>
+      </details>
+      <details name="framewell-faq">
+        <summary>Which AI tools can I use?</summary>
+        <div class="faq-answer"><p>You can paste a text prompt into the AI tool you use for planning edits. For tasks like reading footage or applying cuts, check which files and editing tools your agent can access. The <a href="#install-skills">setup preview</a> includes Claude Code, Cursor, Codex and more.</p></div>
+      </details>
+      <details name="framewell-faq">
+        <summary>Can Framewell install a skill for me?</summary>
+        <div class="faq-answer"><p>Automatic installation is still in preview. You can choose an agent and a sample skill to see the setup prompt. Copying it only puts text on your clipboard. You can use the <a href="#free-skills">free prompts</a> now without installing anything.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
 <footer class="end">
       <a class="fw-logo" href="#top">
       <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
         <path d="M2 18V2h15C11 6 6 11 2 18ZM22 2h16v16C34 11 28 6 22 2ZM38 22v16H22c7-4 12-10 16-16ZM18 38H2V22c4 7 10 12 16 16Z"/>
       </svg>Framewell
     </a>
-  <nav aria-label="Footer"><a href="#gallery">Editing styles</a><a href="#skills">Agent skills</a><a href="#showcase">Motion gallery</a><a href="#thumbnails">Thumbnails</a></nav>
+  <nav aria-label="Footer"><a href="#gallery">Editing styles</a><a href="#skills">Agent skills</a><a href="#showcase">Motion gallery</a><a href="#thumbnails">Thumbnails</a><a href="#faq">FAQ</a></nav>
   <a href="#top">Back to top ↑</a>
 </footer>
 <dialog id="finder" aria-label="Search library">
@@ -1819,6 +2381,7 @@ body :focus-visible {outline:2px solid var(--leaf);outline-offset:2px}
     results.replaceChildren();
     const query = field.value.trim().toLowerCase();
     for (const card of document.querySelectorAll('.rail-card,.sk,#showcase article .lift,.thumbs article .lift')) {
+      if(card.closest('article[hidden]'))continue;
       const category = card.matches('.sk') ? 'Skill' : card.matches('.rail-card') ? 'Style' : card.closest('.thumbs') ? 'Thumbnail' : 'Motion';
       const name = card.dataset.name || card.querySelector('.rail-name')?.textContent.trim() || card.getAttribute('aria-label');
       if (!name || ![name,category,card.dataset.note].join(' ').toLowerCase().includes(query)) continue;
@@ -1826,7 +2389,14 @@ body :focus-visible {outline:2px solid var(--leaf);outline-offset:2px}
       const kind = document.createElement('small');
       kind.textContent = category;
       row.append(name,kind);
-      row.onclick = () => { dialog.close(); card.click(); };
+      row.onclick = () => {
+        dialog.close();
+        card.click();
+        if (card.matches('.rail-card')) {
+          document.getElementById('gallery').scrollIntoView({block:'start'});
+          card.focus({preventScroll:true});
+        }
+      };
       results.append(row);
     }
     if (!results.childElementCount) results.textContent = 'No matches. Try “captions” or “motion”.';
@@ -1944,7 +2514,7 @@ guide: ['How to use Framewell', 'Pick an editing style or skill and copy its pro
       title.textContent = heading;
       info.querySelector('p').textContent = description;
     } else {
-      clips = [...document.querySelectorAll('main article .lift')];
+      clips = [...document.querySelectorAll('main article .lift:not(.clip-film)')];
       if (!clips.length) { location.hash = 'showcase'; return; }
       current = -1;
       elapsed = duration * Number(control.dataset.reel) / 4;
@@ -1954,5 +2524,10 @@ guide: ['How to use Framewell', 'Pick an editing style or skill and copy its pro
     dialog.showModal();
   });
 })();
+</script>
+<script src="motion/installer.js"></script>
+<script>
+  document.querySelector('.faq-search').onclick=()=>document.querySelector('.fw [data-find]').click();
+  document.querySelector('.faq-guide').onclick=()=>document.querySelector('.fw [data-panel="guide"]').click();
 </script>
 </body></html>
