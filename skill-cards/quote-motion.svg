@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#ebe3ff"/><stop offset="1" stop-color="#b6a8fa"/></linearGradient></defs>
+<rect x="0" y="0" width="800" height="450" rx="0" fill="url(#bg)" />
+<text x="50" y="40" font-family="Consolas, monospace" font-size="10" fill="#43376b" font-weight="400" letter-spacing="1.1" text-anchor="start" >FRAMEWELL    /    QUOTE MOTION</text><text x="43" y="235" font-family="Georgia" font-size="211" fill="#5330eb" font-weight="700" letter-spacing="0" text-anchor="start" >“</text><text x="161" y="197" font-family="Georgia" font-size="71" fill="#191430" font-weight="500" letter-spacing="-3" text-anchor="start" >Every frame</text><text x="163" y="276" font-family="Georgia" font-size="78" fill="#4c2bca" font-weight="500" letter-spacing="-4" text-anchor="start" font-style="italic">has a voice.</text><text x="167" y="345" font-family="Consolas, monospace" font-size="10" fill="#43376b" font-weight="400" letter-spacing="1.1" text-anchor="start" >—   FRAMEWELL STUDIO</text>
+</svg>
