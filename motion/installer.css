@@ -1,0 +1,150 @@
+#install-skills {
+  --acid:#c1f752;--soft:#b1b1b4;--ember:#ff792e;
+  position:relative;isolation:isolate;margin:0 auto;width:100%;border-top:1px solid #ffffff25;
+  color:#f9f9f8;font:400 16px/1.45 Inter,Arial,sans-serif;scroll-margin-top:18px;
+}
+#install-skills *,#install-skills *::after,#install-skills *::before {box-sizing:border-box}
+#install-skills::before,#install-skills::after {
+  content:"";position:absolute;inset:0 calc(-1 * var(--gutter)) 0 0;z-index:-1;pointer-events:none;
+}
+#install-skills::before {
+  background:radial-gradient(ellipse 28% 39% at 77% 23%,#99e52038,transparent 84%),
+    radial-gradient(ellipse 32% 36% at 68% 68%,#fd681325,transparent 80%),
+    radial-gradient(ellipse 35% 52% at 50% 0%,#7381991f,transparent 83%);
+}
+#install-skills::after {
+  background:radial-gradient(circle,#d8e1bd38 .8px,transparent 1px) center/19px 19px;
+  mask-image:radial-gradient(ellipse 44% 56% at 72% 44%,black,transparent 99%);
+}
+.install-shell {
+  width:92%;max-width:1660px;container-type:inline-size;margin:auto;
+  display:grid;grid-template-columns:49.4% 46.1%;justify-content:space-between;align-items:center;
+  padding:clamp(60px,6.2vw,130px) 0 clamp(48px,5.25vw,100px);row-gap:clamp(64px,6vw,120px)
+}
+.install-intro,.install-panel,.install-steps li,.install-steps li>div {min-width:0}
+.install-kicker {
+  display:inline-flex;align-items:center;gap:.72em;padding:.51em .86em .48em;
+  border:1px solid #ffffffa0;border-radius:.63em;color:#f7f7f8;font-weight:550;
+  font-size:clamp(11px,1cqw,16px);letter-spacing:.13em;text-transform:uppercase;line-height:1.1
+}
+.install-kicker::before,.install-top::after {
+  content:"";width:.5em;aspect-ratio:1;background:var(--acid);box-shadow:0 0 .85em #bafe3f66;border-radius:50%;
+}
+#install-heading {
+  margin:.31em 0 .38em;letter-spacing:-.061em;font:650 4.94cqw/1.07 Inter,Arial,sans-serif;
+  color:#fafaf9;
+}
+#install-heading span {color:var(--acid)}
+.install-intro p,.install-steps p {margin:0;color:var(--soft);font-weight:400;letter-spacing:-.019em;text-wrap:pretty}
+.install-intro p {max-width:29em;font-size:clamp(15px,1.52cqw,25px);line-height:1.49}
+#install-skills button {
+  display:inline-flex;align-items:center;justify-content:center;gap:.46em;cursor:pointer;touch-action:manipulation;
+  font:inherit;letter-spacing:-.02em;color:#f9f9f7;background:#ffffff08;border:1px solid #ffffff42;
+  border-radius:.78em;line-height:1.15;
+}
+#install-skills :is(button,select):focus-visible {outline:2px solid var(--acid);outline-offset:4px}
+.install-agents {
+  display:flex;align-items:center;flex-wrap:wrap;gap:.56em;margin-top:2.4cqw;
+  font-size:clamp(12px,.99cqw,16px);font-weight:480;
+}
+#install-skills .install-agents button {padding:.6em .68em;min-height:36px}
+.install-agents :is(img,svg),.install-target :is(img,svg),.install-copy svg {width:1.32em;height:1.32em;flex:none;object-fit:contain}
+.install-agents img[src$="cursor.svg"],.install-target img[src$="cursor.svg"] {border-radius:22%;transform:scale(1.07)}
+#install-skills .install-agents button:last-child {color:#b8b8b9}
+#install-skills .install-agents button:hover {border-color:#ffffff98;background:#ffffff12}
+#install-skills .install-agents [aria-pressed=true] {
+  border-color:#c6e58ba6;color:white;background:linear-gradient(135deg,#c7ff5317,#fff1);box-shadow:inset 0 1px 1px #ffffff15
+}
+#install-skills .install-agents [data-agent="Claude Code"][aria-pressed=true] {
+  border-color:#e4aa86bf;background:linear-gradient(135deg,#ff88382a,#ffffff09)
+}
+.install-panel {
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  min-height:31.8cqw;border-radius:1.6cqw;border:1px solid #ffffff65;
+  background:radial-gradient(ellipse 90% 94% at 82% 0%,#b6f53120,transparent 78%),
+    radial-gradient(ellipse 72% 68% at 38% 108%,#ee702015,transparent 80%),
+    linear-gradient(130deg,#212122e6,#151516ed 68%,#19191ae8);
+  box-shadow:inset 0 1px 0 #fff1,inset 0 0 24px #ffffff08,0 15px 55px #0006;
+  font-size:clamp(15px,1.36cqw,22px)
+}
+.install-panel::before,.install-panel::after {
+  content:"";position:absolute;left:12%;width:78%;height:1px;pointer-events:none;
+}
+.install-panel::before {top:-1px;background:linear-gradient(90deg,transparent,#f7ffd1 46%,#dcff94,transparent);box-shadow:0 0 .75em #bfff5388;filter:drop-shadow(0 0 .32em #cbff59)}
+.install-panel::after {bottom:-1px;background:linear-gradient(90deg,transparent,#ff8a33,#ffbf87,transparent);box-shadow:0 0 .8em #ff7622a3;filter:drop-shadow(0 0 .32em #ff6212)}
+.install-top {display:flex;position:relative;justify-content:space-between;gap:10px;align-items:center;padding:.93em 1em .93em 1.33em;border-bottom:1px solid #ffffff29}
+.install-top::after {position:absolute;left:1.55em;bottom:0;transform:translateY(50%);width:.41em;box-shadow:0 0 .56em .1em #bfff4088}
+.install-target {display:flex;gap:.62em;align-items:center;font-weight:510;letter-spacing:-.025em;line-height:1.3}
+.install-target :is(img,svg) {width:1.43em;height:1.43em}
+#install-skills .install-copy {font-size:.89em;font-weight:500;padding:.55em .87em;border-color:#e1fea6a8;min-height:36px;min-width:6.1em}
+#install-skills .install-copy:is(:hover,.is-copied) {background:#c6ff551b;color:var(--acid);border-color:var(--acid)}
+.install-copy svg {width:1.17em;height:1.17em}
+.install-body {display:flex;flex:1;flex-direction:column;align-items:start;justify-content:space-between;padding:1.35em 1.02em 1em 1.85em;gap:1.8em}
+.install-prompt {display:flex;flex-direction:column;gap:.83em;align-items:start;max-width:96%;font:400 clamp(14px,1.27cqw,21px)/1.54 Consolas,"Courier New",monospace;color:#ecebee;letter-spacing:-.025em}
+.install-file {position:relative;display:inline-flex;align-items:center;color:var(--acid);max-width:100%}
+.install-file select {
+  appearance:none;-webkit-appearance:none;border:0;padding:0 1.6em .06em 0;
+  border-radius:0;background:transparent;color:inherit;cursor:pointer;font:inherit;
+  text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#c1f75250;max-width:100%;field-sizing:content;
+}
+.install-file option {background:#171819;color:white}
+.install-file svg {position:absolute;right:0;pointer-events:none;width:.88em;height:.88em}
+.install-instructions {color:#e0ddda}
+.install-notice {
+  width:47%;min-width:14.6em;max-width:100%;align-self:flex-end;padding:.75em 1em;
+  font-size:clamp(12px,1cqw,16px);letter-spacing:-.012em;line-height:1.4;
+  color:#acacac;background:#ffffff03;border:1px solid #ffffff17;border-radius:.85em
+}
+.install-notice span {font-weight:520;color:#eee;display:block;margin-bottom:.12em}
+.install-steps {
+  grid-column:1/-1;list-style:none;display:grid;grid-template-columns:36.5% 37% 26.5%;
+  padding:0;margin:0;font-size:clamp(15px,1.35cqw,22px);--step-size:3.08em
+}
+.install-steps li {position:relative;display:flex;gap:1.08em;--step-color:#e8e8ed;--halo:#eeeeee20}
+.install-steps li:first-child {--step-color:#c1fa4d;--halo:#c3ff491f}
+.install-steps li:last-child {--step-color:var(--ember);--halo:#ff661432}
+.install-steps li>span {
+  flex:none;width:var(--step-size);height:var(--step-size);display:grid;place-items:center;
+  font-weight:550;color:var(--step-color);border-radius:50%;border:1px solid var(--step-color);
+  box-shadow:0 0 1.3em var(--halo),inset 0 0 .4em var(--halo);background:linear-gradient(130deg,var(--halo),transparent);
+}
+.install-steps li>span b {font-size:1.5em;font-weight:540}
+.install-steps li>div {flex:1}
+.install-steps h3 {margin:.06em 0 .25em;display:flex;gap:.8em;align-items:center;font:580 1.3em/1.25 Inter,Arial,sans-serif;letter-spacing:-.03em;color:white}
+.install-steps li:not(:last-child) h3::after {
+  content:"";flex:1;height:10px;margin-right:.4em;
+  background:radial-gradient(circle at calc(100% - 5px) center,var(--halo) 0 2px,#ffffff38 2px 3px,transparent 4px),
+             linear-gradient(to right,transparent,#ffffff36) left center / calc(100% - 8px) 1px no-repeat;
+}
+.install-steps p {font-size:.93em;line-height:1.5;max-width:17.6em}
+@media(max-width:1330px){
+  .install-shell {width:100%;grid-template-columns:49% 47%}
+  .install-agents {max-width:31em;display:grid;grid-template-columns:repeat(3,max-content)}
+  .install-steps {grid-template-columns:35% 35% 30%}
+  .install-steps li:not(:last-child) p {padding-right:1.7em}
+}
+@media(max-width:900px){
+  .install-shell {grid-template-columns:100%;max-width:640px;row-gap:32px;padding:48px 0}
+  #install-heading {font-size:9.6cqw;margin:.38em 0}
+  .install-intro p {font-size:clamp(15px,3.5cqw,19px)}
+  .install-agents {max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;gap:8px;font-size:14px}
+  .install-panel {font-size:clamp(16px,3.7cqw,21px);border-radius:20px;min-height:0}
+  .install-prompt {font-size:clamp(15px,3.5cqw,18px)}
+  .install-steps {grid-template-columns:1fr;gap:26px;--step-size:2.9em}
+  .install-steps p,.install-steps li:not(:last-child) p {max-width:unset;padding:0;font-size:15px}
+  .install-steps li:not(:last-child) h3::after {display:none}
+  .install-steps li:not(:last-child)::after {content:"";position:absolute;width:1px;left:calc(var(--step-size)/2);top:calc(var(--step-size) + 5px);bottom:-21px;background:linear-gradient(var(--halo),#ffffff4a)}
+}
+@media(max-width:540px){
+  .install-shell {padding:36px 0 28px;row-gap:26px}
+  .install-agents {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;font-size:clamp(10px,3.35cqw,14px)}
+  #install-skills .install-agents button {padding:.45em .18em;gap:.28em;min-height:40px}
+  .install-body {padding:1.22em 1em;gap:1.25em}
+  .install-prompt {font-size:clamp(13px,3.85cqw,16px);max-width:100%}
+  .install-notice {display:flex;flex-wrap:wrap;gap:.15em .5em;width:100%}
+  .install-top {padding:.9em;font-size:clamp(13px,4cqw,17px)}
+  .install-top::after {left:1.25em}
+  #install-skills .install-copy {min-width:5.8em;padding:.52em .64em}
+  .install-target {gap:.4em}
+}
+
