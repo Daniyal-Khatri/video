@@ -797,54 +797,16 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 (() => {
   // Only short examples are public. Full skill packages stay outside the page.
   const styles = [
-    {
-      name:'Editorial', mark:'Aa', colors:['#fce8d0','#401819'], clip:1, title:'New drop', beat:'Foil',
-      tags:['Fashion','Type','Grain','Cut'],
-      rule:'Start on the strongest portrait. Set the campaign title beside the face and leave the eyes clear. Let a glint cross the frame, cut to one bold word, then match the opening crop for a clean loop.',
-      prompt:'Turn [campaign footage] into a six-second fashion teaser. Give me a timecoded cut list with one portrait, a moving foil highlight and a one-word title card. Specify the crop and hold time for each shot.'
-    },
-    {
-      name:'Neon', mark:'N', colors:['#101d17','#5fff9e'], clip:18, title:'Waveform', beat:'Beat',
-      tags:['Pulse','Dark','Glow','Beat'],
-      rule:'Match the first pulse to a downbeat. Keep the track name steady while the waveform moves. Use a solid color frame on the strongest hit, then return to the opening motion on beat.',
-      prompt:'Plan a six-second music visualizer for [track]. Use the supplied tempo to mark each cut. Specify the waveform movement, mint glow and text timing for the title hit.'
-    },
-    {
-      name:'Glass', mark:'G', colors:['linear-gradient(145deg,#98eafa,#af8bfe 55%,#ffc79e)','#242038'], clip:3, title:'Bold static', beat:'Chrome',
-      tags:['Foil','Light','Drift','Soft'],
-      rule:'Use a reflective detail as the moving background. Keep the lettering fixed while a narrow highlight moves across it. Cut to the title at peak brightness, then ease back to the opening composition.',
-      prompt:'Edit [product close-ups] into a six-second reveal. Suggest one slow push, a light sweep and a title cut. Give frame numbers at 24 fps and protect the product silhouette.'
-    },
-    {
-      name:'Cinematic', mark:'C', colors:['#f6f7fb','#14151b'], clip:9, title:'Eclipse', beat:'Silence',
-      tags:['Film','Grade','Push','Loop'],
-      rule:'Open on a wide silhouette and save the brightest part of the frame for the reveal. Use a slow push toward the subject, cut to a tighter title shot, then return to the original framing. Keep detail in the shadows.',
-      prompt:'Build a six-second cinematic teaser from [footage]. Give me a shot list at 24 fps with a slow push-in, a high-contrast title beat and a seamless return. Include the grade, type placement and exact cut frames.'
-    },
-    {
-      name:'Minimal', mark:'M', colors:['#e1dbc9','#262627'], clip:7, title:'Infinite', beat:'Light',
-      tags:['Clean','Slow','Light','Hold'],
-      rule:'Let one hero object fill the frame. Follow its contour with a gentle crop, hold a short word over the detail and end on the same wide shot. Use negative space for the title.',
-      prompt:'Make a restrained product edit from [clips]. Map a six-second loop with one smooth camera move and a single title. Specify when the title enters, how long it holds and where to cut back.'
-    },
-    {
-      name:'Impact', mark:'I!', colors:['#ff572b','#100e09'], clip:8, title:'Rush', beat:'Rush',
-      tags:['Sport','Speed','Cut','Hit'],
-      rule:'Alternate the full action with a tight detail. Cut on movement and land the strongest punch-in on the verb. Use one saturated accent and finish on a frame that connects to the opening.',
-      prompt:'Cut [sports footage] into a punchy six-second ad. Mark the speed changes, impact frames and one-word title. Keep the direction of movement consistent between close-ups and wide shots.'
-    },
-    {
-      name:'Playful', mark:'Pop', colors:['#ffcefc','#6737e1'], clip:11, title:'Play', beat:'Pop',
-      tags:['Fun','Pop','Color','Wipe'],
-      rule:'Match cuts by shape or color. Give the featured object a small bounce, then hold it still long enough to read the title. Use a circular wipe to bring the opening shot back.',
-      prompt:'Create an edit plan for a colorful six-second promo using [footage]. Identify two shape matches, a bounce cue and a short title. List the timing and easing for the final wipe.'
-    },
-    {
-      name:'Kinetic', mark:'K', colors:['#2735ff','#fafafa'], clip:12, title:'Make it count', beat:'Focus',
-      tags:['Type','Punch','Beat','Loop'],
-      rule:'Split the line into short spoken beats. Put the key word on its own frame, time a punch-in to that syllable and return to the first shot without a visible jump.',
-      prompt:'Turn [transcript] into a six-second kinetic type sequence. Map each phrase to a timestamp, scale change and crop. Give the strongest word a full-screen hold before returning to the opener.'
-    }
+    {name:'MrBeast',mark:'MB',colors:['#00aaff','#ffffff'],clip:8,title:'Rush',beat:'Rush',tags:['Hook','Zoom','Bold','Fast'],rule:'Open on the biggest result. Use huge captions, fast zooms and cut every silence. Land one clear payoff.',prompt:'Edit [footage] in MrBeast style: huge bold captions, fast zooms, no dead air, hook in first second.'},
+    {name:'Hormozi',mark:'AH',colors:['#ffe81f','#111111'],clip:12,title:'Make it count',beat:'Focus',tags:['Caption','Value','Bold','Hook'],rule:'One word at a time captions, yellow highlight on key word, tight cuts, direct value.',prompt:'Edit [talking footage] in Hormozi style: word by word captions, yellow highlight, tight cuts.'},
+    {name:'Iman Gadzhi',mark:'IG',colors:['#111111','#d4af37'],clip:9,title:'Eclipse',beat:'Silence',tags:['Luxury','Dark','Slow','Gold'],rule:'Dark luxury grade, slow push, clean serif title, calm confidence.',prompt:'Edit [footage] in Iman Gadzhi style: dark luxury, slow movement, gold accent.'},
+    {name:'Ali Abdaal',mark:'AA',colors:['#fce8d0','#401819'],clip:7,title:'Infinite',beat:'Light',tags:['Clean','Soft','Study','Calm'],rule:'Soft colors, clean captions, gentle zooms, friendly teaching pace.',prompt:'Edit [footage] in Ali Abdaal style: clean, soft, educational.'},
+    {name:'Dan Koe',mark:'DK',colors:['#f6f7fb','#14151b'],clip:9,title:'Eclipse',beat:'Silence',tags:['Black','White','Think','Minimal'],rule:'Black and white, one idea per frame, lots of space, thoughtful pace.',prompt:'Edit [footage] in Dan Koe style: black white minimal, one idea per frame.'},
+    {name:'Ryan Trahan',mark:'RT',colors:['#ffcefc','#6737e1'],clip:11,title:'Play',beat:'Pop',tags:['Fun','Color','Pop','Story'],rule:'Bright colors, funny zooms, playful captions, story first.',prompt:'Edit [footage] in Ryan Trahan style: fun, colorful, playful captions.'},
+    {name:'Kallaway',mark:'K',colors:['#2735ff','#fafafa'],clip:12,title:'Make it count',beat:'Focus',tags:['Hook','Fast','Type','Loop'],rule:'Hook first frame, kinetic type, punch in on key word, loop back.',prompt:'Edit [footage] in Kallaway style: strong hook, kinetic type, fast cuts.'},
+    {name:'Gary Vee',mark:'GV',colors:['#ff572b','#100e09'],clip:8,title:'Rush',beat:'Rush',tags:['Energy','Cut','Raw','Bold'],rule:'Raw energy, jump cuts, big captions, no polish needed.',prompt:'Edit [footage] in Gary Vee style: raw, energetic, jump cuts.'},
+    {name:'Casey Neistat',mark:'CN',colors:['#ffffff','#111111'],clip:3,title:'Bold static',beat:'Chrome',tags:['Vlog','Hand','Raw','Story'],rule:'Handwritten text, raw vlog cuts, story over polish.',prompt:'Edit [footage] in Casey Neistat style: vlog, handwritten text, raw story.'},
+    {name:'Matt DAvella',mark:'MD',colors:['#e1dbc9','#262627'],clip:7,title:'Infinite',beat:'Light',tags:['Minimal','Clean','Slow','Hold'],rule:'Minimal frame, negative space, slow hold, one title.',prompt:'Edit [footage] in Matt DAvella style: minimal, clean, slow.'}
   ];
   const media = (clip,ext) => 'motion/cuts/'+clip+'.'+ext;
   const region = document.querySelector('#gallery');
@@ -854,7 +816,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   const mobile = matchMedia('(max-width: 760px)');
   const small = matchMedia('(max-width: 540px)');
   const wrap = (i,size) => (i%size+size)%size;
-  let active = styles.findIndex(style=>style.name==="Kinetic"), scheduled = false;
+  let active = styles.findIndex(style=>style.name==="MrBeast"), scheduled = false;
   const buttons = styles.map(({name,colors,tags,mark},i)=>{
     const button = document.createElement('button');
     button.type = 'button';
