@@ -834,7 +834,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   function position(){
     const limit = small.matches ? 1 : mobile.matches ? 2 : 3;
     buttons.forEach((button,i)=>{
-      const offset = wrap(i-active+4,8)-4;
+      const offset = wrap(i-active+Math.floor(styles.length/2),styles.length)-Math.floor(styles.length/2);
       const visible = Math.abs(offset)<=limit;
       button.style.setProperty('--x',offset*100+'%');
       button.setAttribute('aria-hidden',String(!visible));
